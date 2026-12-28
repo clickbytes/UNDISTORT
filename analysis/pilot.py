@@ -34,14 +34,19 @@ REDUCED = ("B1_persist", "B1_knn", "B1_forest", "B3_mainseq", "QRF")
 
 
 def load(suite, boxes=range(ev.BOXES), sources=SOURCES):
-    """box -> source file -> sample, from checksum-verified tree files."""
+    """box -> source file -> sample, from checksum-verified tree files.
+
+    Only the volumes listed in the protocol as unpublished may be absent.
+    """
     times, grid = camels.timeline(suite), camels.timeline(PROTOCOL["train_suite"])
     register = fetch.read_register()
     out = {}
     for box in boxes:
+        if box in PROTOCOL["unpublished_volumes"].get(suite, []):
+            continue
         path = fetch.local_path(fetch.tree_path(PROTOCOL["tree"], suite, box))
         name = path.relative_to(fetch.ROOT).as_posix()
-        if name not in register or fetch.digest(path) != register[name][3]:
+        if name not in register or not path.exists() or fetch.digest(path) != register[name][3]:
             raise RuntimeError(f"missing or changed input: {name}")
         tree = camels.load_tree(path)
         out[box] = {s: camels.build_box(tree, times, s, PROTOCOL["horizons_gyr"], PROTOCOL["mass_cut_msun"], grid)
@@ -63,8 +68,10 @@ def support(samples, source, horizon):
             "dt_gyr": round(float(samples[next(iter(samples))][source]["horizons"][horizon]["dt"]), 3)}
 
 
-def cell_table(scores, meta, multipliers, subgroups=True):
-    """Aggregate one suite of one cell."""
+def cell_table(scores, meta, multipliers, subgroups=True, transfer=False):
+    """Aggregate one suite of one cell. Transfer uses only the common-feature model."""
+    proposed = "QRF_C" if transfer and "QRF_C" in scores else "QRF"
+    contrasts = PROTOCOL["transfer_contrasts"] if transfer else PROTOCOL["contrasts"]
     box = meta["box"].astype(int)
     out = {"n": int(len(box)), "lineage_groups": len(set(zip(box.tolist(), meta["root"].tolist()))),
            "merged_fraction": float(np.mean(meta["fate"] == 1)), "models": {}, "contrasts": {}}
@@ -75,15 +82,16 @@ def cell_table(scores, meta, multipliers, subgroups=True):
             entry["gain_vs_best_mass_epoch"] = ev.gain(metrics["crps"], scores["BEST_mass_epoch"]["crps"],
                                                        box, multipliers)
         out["models"][name] = entry
-    for label, (model, baseline) in PROTOCOL["contrasts"].items():
+    out["proposed_model"] = proposed
+    for label, (model, baseline) in contrasts.items():
         if model in scores and baseline in scores:
             out["contrasts"][label] = ev.gain(scores[model]["crps"], scores[baseline]["crps"], box, multipliers)
-    if subgroups and "QRF" in scores and "BEST_mass_epoch" in scores:
-        out["subgroups"] = subgroup_table(scores, meta, multipliers)
+    if subgroups and proposed in scores and "BEST_mass_epoch" in scores:
+        out["subgroups"] = subgroup_table(scores, meta, multipliers, proposed)
     return out
 
 
-def subgroup_table(scores, meta, multipliers):
+def subgroup_table(scores, meta, multipliers, proposed):
     """Calibration and gain of the proposed forest in groups defined by emission measurements."""
     mass, ssfr = meta["seen_logM"], meta["seen_logSFR"] - meta["seen_logM"]
     groups = {"logM_9.0_9.5": mass < 9.5, "logM_9.5_10": (mass >= 9.5) & (mass < 10), "logM_above_10": mass >= 10,
@@ -95,16 +103,17 @@ def subgroup_table(scores, meta, multipliers):
         if inside.sum() < 20:
             out[name] = {"n": int(inside.sum()), "status": "unsupported"}
             continue
-        out[name] = {"n": int(inside.sum()), "coverage90": float(scores["QRF"]["in90"][inside].mean()),
-                     "crps": float(scores["QRF"]["crps"][inside].mean()),
-                     "gain": ev.gain(scores["QRF"]["crps"][inside], scores["BEST_mass_epoch"]["crps"][inside],
+        out[name] = {"n": int(inside.sum()), "coverage90": float(scores[proposed]["in90"][inside].mean()),
+                     "crps": float(scores[proposed]["crps"][inside].mean()),
+                     "gain": ev.gain(scores[proposed]["crps"][inside], scores["BEST_mass_epoch"]["crps"][inside],
                                      meta["box"][inside].astype(int), multipliers)}
     return out
 
 
-def passes(cell, contrast="i0001_literal", model="QRF"):
+def passes(cell, contrast="i0001_literal"):
     """The frozen success rule for one eligible cell."""
     g = cell["contrasts"].get(contrast)
+    model = cell["proposed_model"]
     if not g or g["gain"] is None or cell["lineage_groups"] < PROTOCOL["minimum_lineage_groups"]:
         return None
     low, high = PROTOCOL["coverage90_band"]
@@ -168,7 +177,8 @@ def stage_main(args, samples):
             start = time.time()
             scores, meta, info = ev.run_cell(samples["IllustrisTNG"], samples, plan, source, horizon, models,
                                              seed=PROTOCOL["seed"], jobs=args.jobs)
-            entry = {suite: cell_table(scores[suite], meta[suite], multipliers) for suite in scores}
+            entry = {suite: cell_table(scores[suite], meta[suite], multipliers,
+                                       transfer=suite != PROTOCOL["train_suite"]) for suite in scores}
             for suite in entry:
                 part = entry[suite]["models"]
                 extra_contrasts = {"common_features": ("QRF_C", "B1_forest"), "invariants": ("QRF_INV", "B1_forest"),
@@ -188,15 +198,17 @@ def stage_main(args, samples):
     for source, by_h in cells.items():
         for suite in samples:
             table = {h: c[suite] for h, c in by_h.items() if suite in c}
+            names = PROTOCOL["contrasts" if suite == PROTOCOL["train_suite"] else "transfer_contrasts"]
             horizons[f"{source}/{suite}"] = {name: operational_horizon(table, PROTOCOL["horizons_gyr"], name)
-                                             for name in PROTOCOL["contrasts"]}
+                                             for name in names}
     return {"cells": cells, "operational_horizons": horizons}
 
 
 def stage_within(args, samples):
     """Exploratory: skill available inside SIMBA and ASTRID when each is trained on itself."""
     plan, multipliers, out = ev.fold_plan(PROTOCOL["seed"]), draws(), {}
-    models = ev.roster(ev.FEATURES["O1"], {"QRF_C": ev.FEATURES["C"], "QRF_INV": ev.FEATURES["INV"]})
+    # Common features only: SIMBA band photometry is not meaningful.
+    models = ev.roster(ev.FEATURES["C"], {"QRF_INV": ev.FEATURES["INV"]})
     for suite in PROTOCOL["transfer_suites"]:
         for source in SOURCES[:2]:
             for horizon in PROTOCOL["horizons_gyr"]:
@@ -282,7 +294,8 @@ def stage_minimal(args, samples):
 
 def stage_sfr(args, samples):
     plan, multipliers = ev.fold_plan(PROTOCOL["seed"]), draws()
-    models = {k: v for k, v in ev.roster(ev.FEATURES["O1"]).items() if k not in ("B3_mainseq", "B3_sfr")}
+    models = {k: v for k, v in ev.roster(ev.FEATURES["O1"], {"QRF_C": ev.FEATURES["C"]}).items()
+              if k not in ("B3_mainseq", "B3_sfr")}
     out = {}
     for source in SOURCES[:2]:
         for horizon in PROTOCOL["horizons_gyr"]:
@@ -291,7 +304,8 @@ def stage_sfr(args, samples):
             scores, meta, _ = ev.run_cell(samples["IllustrisTNG"], samples, plan, source, horizon, models,
                                           seed=PROTOCOL["seed"], jobs=args.jobs, target="sfr")
             out.setdefault(str(source), {})[str(horizon)] = {
-                suite: cell_table(scores[suite], meta[suite], multipliers, subgroups=False) for suite in scores}
+                suite: cell_table(scores[suite], meta[suite], multipliers, subgroups=False,
+                                  transfer=suite != PROTOCOL["train_suite"]) for suite in scores}
             keep_raw(args.raw, f"sfr_{source}_{horizon}", scores, meta)
             print(f"sfr {source} {horizon}", flush=True)
     return {"target": "log10(1 + SFR / Msun/yr)", "cells": out}
@@ -317,7 +331,7 @@ def fate_probabilities(train, validation, test, features, seed, jobs):
 def stage_fate(args, samples):
     """Probability of continuing, merging or becoming unresolved."""
     plan, multipliers = ev.fold_plan(PROTOCOL["seed"]), draws()
-    features = {"mass_only": ["logM"], "O1": ev.FEATURES["O1"]}
+    features = {"mass_only": ["logM"], "O1": ev.FEATURES["O1"], "C": ev.FEATURES["C"]}
     out = {}
     for source in SOURCES[:2]:
         for horizon in PROTOCOL["horizons_gyr"]:
@@ -348,8 +362,10 @@ def stage_fate(args, samples):
                 entry = {"n": int(len(fate)), "frequency": (np.bincount(fate, minlength=3) / len(fate)).tolist()}
                 for name in p:
                     entry[name] = {"brier": float(losses[name][0].mean()), "log_loss": float(losses[name][1].mean())}
-                entry["O1_vs_mass_only_brier"] = ev.gain(losses["O1"][0], losses["mass_only"][0], box, multipliers)
-                merged, edges = p["O1"][:, 1], np.linspace(0, 1, 6)
+                chosen = "O1" if suite == PROTOCOL["train_suite"] else "C"
+                entry["forecast_model"] = chosen
+                entry["vs_mass_only_brier"] = ev.gain(losses[chosen][0], losses["mass_only"][0], box, multipliers)
+                merged, edges = p[chosen][:, 1], np.linspace(0, 1, 6)
                 entry["merge_reliability"] = [
                     {"bin": [round(float(a), 2), round(float(b), 2)], "n": int(inside.sum()),
                      "forecast": float(merged[inside].mean()), "observed": float(np.mean(fate[inside] == 1))}

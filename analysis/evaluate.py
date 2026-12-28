@@ -70,7 +70,8 @@ def gather(samples, boxes, source, horizon, regime="O1", seed=0, target="mass", 
     target of an unresolved object stays undefined.
     """
     columns, meta = {}, {k: [] for k in ("y", "base", "box", "root", "fate", "true_logM", "dt", "age", "age_target", "z")}
-    for box in boxes:
+    # A suite may lack published volumes; those contribute no objects.
+    for box in (b for b in boxes if b in samples):
         sample = samples[box][source]
         label = sample["horizons"][horizon]
         seen = degrade.observe(sample["features"], regime, seed, box, sample["z"])

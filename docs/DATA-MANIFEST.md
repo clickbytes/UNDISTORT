@@ -1,0 +1,51 @@
+# Data manifest and eligibility
+
+Facts below were established on 2026-12-28 from the public CAMELS documentation, the server listings and file contents. Statements marked (reader) come from a delegated reader's checks and were not repeated by the lead. Checksums of every fetched file are in [data/inputs.tsv](../data/inputs.tsv); files live in `data/external/` and are not redistributed.
+
+## Source and terms
+
+- Server: `https://users.flatironinstitute.org/~camels/` (no login). Documentation: https://camels.readthedocs.io/
+- No data licence or terms-of-use statement was found. The documentation asks: "Please consider citing the relevant papers if you use CAMELS data." Not found is not the same as unrestricted; raw files are not committed.
+
+## Used (development)
+
+| Item | Value |
+|---|---|
+| Suites | IllustrisTNG (training, testing), SIMBA and Astrid (zero-fit transfer) |
+| Set | CV: cosmic variance, fiducial physics, L25n256 (25 Mpc/h box, 256^3 dark matter and 256^3 gas elements) |
+| Files | `SubLink_gal/<suite>/CV/CV_i/tree_extended.hdf5` (baryon-linked trees with catalogue fields) |
+| Volumes | TNG 27, Astrid 27, SIMBA 22 (CV_4, 6, 10, 18, 23 are not published) |
+| Cosmology | h=0.6711, Omega_m=0.3, Omega_Lambda=0.7, sigma_8=0.8 |
+| Initial gas element mass | 1.27e7 Msun/h, about 1.9e7 Msun (reader) |
+| Snapshot numbering | TNG and SIMBA trees index 34 snapshots as 0 to 33; Astrid uses 0 to 90. [snapshots.json](../analysis/snapshots.json) maps both to catalogue numbers and redshifts. The TNG mapping was verified against catalogue masses at files 060 and 090. |
+| Units | masses 1e10 Msun/h; SFR Msun/yr; half-mass radius ckpc/h; positions ckpc/h |
+| Selection | stellar mass at least 1e9 Msun at the source snapshot (about 50 initial gas elements); centrals and satellites; no cut on later survival |
+| Fields | listed in `FIELDS` in [camels.py](../analysis/camels.py) |
+
+Known defects: CAMELS states that SIMBA `SubhaloStellarPhotometrics` and `WindMass` are meaningless. A CAMELS notice of July 2025 reports a fixed FOF/Subfind bug in SIMBA CV and 1P; the SIMBA tree files used here are dated 2023-05 (reader), and whether they carry the old catalogue is unknown.
+
+## Independence audit
+
+- **Phases follow the integer seed**, across suites, sets and box sizes (reader: documentation for CV across suites, seed tables on the server, and a low-wavenumber halo correlation test). L25 CV seeds are i+1 except CV_2, CV_8 and CV_17. Splits are therefore by box index for every suite at once.
+- **Prior use:** ASAP at `8380e405` inspected TNG CV 0-5 and 9-14, Astrid CV 3-26 and SIMBA CV 11-17 and 19-21 (from its hash manifests). Every CV phase has been seen in some suite. Nothing here is a fresh confirmation.
+- **Physics:** the three suites are separate codes and subgrid models on shared phases. Agreement between them is not independent observation of nature.
+
+## Sealed (not fetched; `analysis/fetch.py` refuses them by name)
+
+| Set | Independence from the development phases | Limit |
+|---|---|---|
+| TNG L50n512 CV_2, CV_8, CV_17 | independent seeds (3, 9, 18181818) | TNG only; each 8 times the L25 volume |
+| Other TNG L50n512 CV | **share phases with L25 CV** | not eligible as confirmation |
+| SIMBA and Astrid LH near fiducial | independent seeds | physics parameters differ from fiducial |
+| SB sets | independent seeds | mostly far from fiducial |
+
+Exposure: a delegated reader range-read present-day FOF halo masses and positions of TNG L50 CV_0 to CV_2 for the phase test. No descendant label or galaxy stellar mass from any L50, LH or SB volume has been read.
+
+No untouched cross-suite, fiducial-physics, independent-phase confirmatory set exists in the public data.
+
+## Not available
+
+- Swift-EAGLE and CROCODILE: no public hydrodynamic merger trees (reader).
+- IllustrisTNG full runs need registration and an API key; EAGLE needs an account. Neither was used.
+- Histories of isotope abundances, chemical ages and gas inflow rates are not in these catalogues.
+- Mock images or spectra matched to the trees were not used; PSF and jitter effects cannot be tested from catalogues.
