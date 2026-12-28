@@ -294,6 +294,23 @@ def own_suite_tables(within):
                    "vs mass+central", "without central"], rows)]
 
 
+def central_table(main, own):
+    rows = []
+    sources = [("fitted on TNG" if s != "IllustrisTNG" else "within TNG", s, h, c[s])
+               for h, c in main["cells"].get("44", {}).items() for s in ("IllustrisTNG", "SIMBA", "Astrid") if s in c]
+    sources += [("own suite", s, h, c) for s, by_h in (own or {}).get("cells", {}).items() for h, c in by_h.items()]
+    for how, suite, horizon, cell in sorted(sources, key=lambda r: (r[1], r[0])):
+        groups = cell.get("subgroups", {})
+        if "central" not in groups or "satellite" not in groups:
+            continue
+        rows.append([suite, how, horizon] + [v for g in ("central", "satellite") for v in
+                    (groups[g]["n"], percent(groups[g].get("gain")), fmt(groups[g].get("coverage90"), 2))])
+    return ["## Central and satellite galaxies, source file 044\n",
+            "Gain of the forest against the best mass-and-epoch model inside each group.\n",
+            table(["suite", "training", "horizon", "n central", "gain central", "cov90",
+                   "n satellite", "gain satellite", "cov90"], rows)]
+
+
 def main():
     FIGURES.mkdir(parents=True, exist_ok=True)
     out = ["# Pilot result tables", "",
@@ -318,6 +335,8 @@ def main():
         stage = read(name)
         if stage:
             out += build(stage)
+    if result:
+        out += central_table(result, read("within_primary"))
     (RESULTS / "TABLES.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
     print("wrote", RESULTS / "TABLES.md")
     return 0

@@ -33,7 +33,7 @@ def main():
             scores, meta, _ = ev.run_cell(samples, {suite: samples}, plan, SOURCE, horizon, models,
                                           seed=pilot.PROTOCOL["seed"], jobs=args.jobs)
             s, m = scores[suite], meta[suite]
-            cell = pilot.cell_table(s, m, multipliers, subgroups=False)
+            cell = pilot.cell_table(s, m, multipliers)
             box = m["box"].astype(int)
             for label, (a, b) in {"information_vs_mass_central": ("QRF", "B1_forest_central"),
                                   "common_without_central": ("QRF_C_nocentral", "BEST_mass_epoch")}.items():
