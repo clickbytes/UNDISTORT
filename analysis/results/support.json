@@ -1,0 +1,213 @@
+{
+ "stage": "support",
+ "protocol": "UNDISTORT-I-0001-pilot-1",
+ "git_head": "ef03a9b0637d9c2a3637a8e88ce59a129774443d",
+ "code_sha256": "3dce6c16955e33adf796c2df61263f71fa361151b310071e9831d7afab444402",
+ "versions": {
+  "python": "3.12.10",
+  "numpy": "2.6.0",
+  "sklearn": "1.10.0"
+ },
+ "runtime_s": 1.8,
+ "cells": {
+  "IllustrisTNG": {
+   "44": {
+    "0.5": {
+     "sources": 7610,
+     "lineage_groups": 4374,
+     "volumes": 27,
+     "continuing": 7194,
+     "merged": 384,
+     "unresolved": 32,
+     "dt_gyr": 0.503
+    },
+    "1": {
+     "sources": 7610,
+     "lineage_groups": 4374,
+     "volumes": 27,
+     "continuing": 6791,
+     "merged": 799,
+     "unresolved": 20,
+     "dt_gyr": 1.076
+    },
+    "2": {
+     "sources": 7610,
+     "lineage_groups": 4373,
+     "volumes": 27,
+     "continuing": 6243,
+     "merged": 1350,
+     "unresolved": 17,
+     "dt_gyr": 2.074
+    },
+    "5": {
+     "sources": 7610,
+     "lineage_groups": 4374,
+     "volumes": 27,
+     "continuing": 5207,
+     "merged": 2385,
+     "unresolved": 18,
+     "dt_gyr": 5.157
+    },
+    "8": {
+     "sources": 7610,
+     "lineage_groups": 4373,
+     "volumes": 27,
+     "continuing": 4670,
+     "merged": 2933,
+     "unresolved": 7,
+     "dt_gyr": 8.037
+    },
+    "z0": {
+     "sources": 7610,
+     "lineage_groups": 4374,
+     "volumes": 27,
+     "continuing": 4315,
+     "merged": 3295,
+     "unresolved": 0,
+     "dt_gyr": 10.685
+    }
+   },
+   "60": {
+    "1": {
+     "sources": 11107,
+     "lineage_groups": 7950,
+     "volumes": 27,
+     "continuing": 10522,
+     "merged": 541,
+     "unresolved": 44,
+     "dt_gyr": 0.812
+    },
+    "2": {
+     "sources": 11107,
+     "lineage_groups": 7948,
+     "volumes": 27,
+     "continuing": 9769,
+     "merged": 1304,
+     "unresolved": 34,
+     "dt_gyr": 2.201
+    },
+    "5": {
+     "sources": 11107,
+     "lineage_groups": 7946,
+     "volumes": 27,
+     "continuing": 8728,
+     "merged": 2341,
+     "unresolved": 38,
+     "dt_gyr": 4.972
+    },
+    "8": {
+     "sources": 11107,
+     "lineage_groups": 7953,
+     "volumes": 27,
+     "continuing": 7932,
+     "merged": 3175,
+     "unresolved": 0,
+     "dt_gyr": 8.24
+    },
+    "z0": {
+     "sources": 11107,
+     "lineage_groups": 7953,
+     "volumes": 27,
+     "continuing": 7932,
+     "merged": 3175,
+     "unresolved": 0,
+     "dt_gyr": 8.24
+    }
+   },
+   "32": {
+    "0.5": {
+     "sources": 4101,
+     "lineage_groups": 2163,
+     "volumes": 27,
+     "continuing": 3822,
+     "merged": 267,
+     "unresolved": 12,
+     "dt_gyr": 0.52
+    },
+    "1": {
+     "sources": 4101,
+     "lineage_groups": 2164,
+     "volumes": 27,
+     "continuing": 3640,
+     "merged": 451,
+     "unresolved": 10,
+     "dt_gyr": 0.933
+    },
+    "2": {
+     "sources": 4101,
+     "lineage_groups": 2164,
+     "volumes": 27,
+     "continuing": 3287,
+     "merged": 812,
+     "unresolved": 2,
+     "dt_gyr": 1.934
+    },
+    "5": {
+     "sources": 4101,
+     "lineage_groups": 2162,
+     "volumes": 27,
+     "continuing": 2681,
+     "merged": 1412,
+     "unresolved": 8,
+     "dt_gyr": 4.856
+    },
+    "8": {
+     "sources": 4101,
+     "lineage_groups": 2163,
+     "volumes": 27,
+     "continuing": 2349,
+     "merged": 1745,
+     "unresolved": 7,
+     "dt_gyr": 7.976
+    },
+    "z0": {
+     "sources": 4101,
+     "lineage_groups": 2164,
+     "volumes": 27,
+     "continuing": 2088,
+     "merged": 2013,
+     "unresolved": 0,
+     "dt_gyr": 11.842
+    }
+   },
+   "72": {
+    "0.5": {
+     "sources": 12179,
+     "lineage_groups": 10150,
+     "volumes": 27,
+     "continuing": 11897,
+     "merged": 252,
+     "unresolved": 30,
+     "dt_gyr": 0.534
+    },
+    "1": {
+     "sources": 12179,
+     "lineage_groups": 10149,
+     "volumes": 27,
+     "continuing": 11651,
+     "merged": 501,
+     "unresolved": 27,
+     "dt_gyr": 1.09
+    },
+    "5": {
+     "sources": 12179,
+     "lineage_groups": 10142,
+     "volumes": 27,
+     "continuing": 10330,
+     "merged": 1823,
+     "unresolved": 26,
+     "dt_gyr": 4.845
+    },
+    "z0": {
+     "sources": 12179,
+     "lineage_groups": 10154,
+     "volumes": 27,
+     "continuing": 10142,
+     "merged": 2037,
+     "unresolved": 0,
+     "dt_gyr": 5.528
+    }
+   }
+  }
+ }
+}
