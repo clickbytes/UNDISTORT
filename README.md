@@ -73,10 +73,10 @@ No claim is derived yet.
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which observable or physical dimensionless descriptors transfer between simulation families?<br>Q-0004 How much future forecast skill is lost to each observational operator?<br>Q-0005 What is the smallest measured state sufficient for calibrated prediction?<br>Q-0006 Can stochastic branches, merger identity and unresolved events be bounded?<br>Q-0007 When can chemical clocks improve the forecast independently of selection?<br>Q-0008 What can an external survey validate about the present-epoch predictive distribution?<br>T-0002 Complete the targeted prior-art review and dataset eligibility gate<br>T-0003 Implement and smoke-test the leakage-safe descendant benchmark |
+| data (the project can do these unaided) | Q-0003 Which observable or physical dimensionless descriptors transfer between simulation families?<br>Q-0004 How much future forecast skill is lost to each observational operator?<br>Q-0005 What is the smallest measured state sufficient for calibrated prediction?<br>Q-0006 Can stochastic branches, merger identity and unresolved events be bounded?<br>Q-0007 When can chemical clocks improve the forecast independently of selection?<br>Q-0008 What can an external survey validate about the present-epoch predictive distribution?<br>T-0002 Complete the targeted prior-art review and dataset eligibility gate<br>T-0003 Implement and smoke-test the leakage-safe descendant benchmark<br>T-0007 Settle whether the SIMBA cosmic-variance trees carry the catalogue fixed in July 2025 |
 | access | T-0004 Prepare independent blind validation and record availability |
 | active I-0001 | Q-0002 How far can emission-time galaxy measurements forecast descendant bulk properties? |
-| author | T-0005 Review the draft formulation, thresholds and release boundary |
+| author | T-0005 Review the draft formulation, thresholds and release boundary<br>T-0006 Choose the confirmatory data before any sealed volume is opened<br>T-0008 Note that version/0.1 reached main by fast-forward while pull request 1 was a draft |
 
 ## Recent versions
 

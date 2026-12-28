@@ -13,7 +13,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 1: 1 running |
 | Sources | 21: 10 fulltext, 4 abstract, 7 extract |
-| Open tasks | 4, of which 2 are blocked or need outside input |
+| Open tasks | 7, of which 4 are blocked or need outside input |
 | Changes, by the way each cut | 0 against, 0 for, 1 neutral |
 
 ## What has been overturned
@@ -50,6 +50,8 @@ Nothing yet.
 
 - [T-0004](../tasks/T-0004.md) · work · needs access · Prepare independent blind validation and record availability
 - [T-0005](../tasks/T-0005.md) · decide · needs author · Review the draft formulation, thresholds and release boundary
+- [T-0006](../tasks/T-0006.md) · decide · needs author · Choose the confirmatory data before any sealed volume is opened
+- [T-0008](../tasks/T-0008.md) · decide · needs author · Note that version/0.1 reached main by fast-forward while pull request 1 was a draft
 
 ## Latest released changes
 

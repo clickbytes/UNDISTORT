@@ -7,11 +7,14 @@ Generated from the task records in `tasks/`. A task is made with `python researc
 ## Needs a decision
 
 - [T-0005](tasks/T-0005.md) · Review the draft formulation, thresholds and release boundary · needs author · raised in 0.1.0
+- [T-0006](tasks/T-0006.md) · Choose the confirmatory data before any sealed volume is opened · needs author · raised in 0.1.0
+- [T-0008](tasks/T-0008.md) · Note that version/0.1 reached main by fast-forward while pull request 1 was a draft · needs author · raised in 0.1.0
 
 ## Work the project can do unaided
 
 - [T-0002](tasks/T-0002.md) · Complete the targeted prior-art review and dataset eligibility gate · needs data · raised in 0.1.0
 - [T-0003](tasks/T-0003.md) · Implement and smoke-test the leakage-safe descendant benchmark · needs data · raised in 0.1.0
+- [T-0007](tasks/T-0007.md) · Settle whether the SIMBA cosmic-variance trees carry the catalogue fixed in July 2025 · needs data · raised in 0.1.0
 
 ## Work that needs someone or something outside
 
