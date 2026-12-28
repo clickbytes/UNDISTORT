@@ -16,6 +16,7 @@ import pilot
 OUT = pilot.HERE.parent / "docs" / "examples" / "descendant_forecast_example.json"
 SOURCE, HORIZONS = 44, (2, "z0")
 LEVELS = (0.05, 0.25, 0.5, 0.75, 0.95)
+MIN_EFFECTIVE_SAMPLES = 20
 UNITS = {"logM": "log10 Msun", "logSFR": "log10 Msun/yr (floor -3)", "logZgas": "log10 metal mass fraction",
          "logZstar": "log10 metal mass fraction", "logR": "log10 kpc", "logSig": "log10 km/s",
          "g_r": "mag", "U_V": "mag", "logMgas": "log10 Msun", "central": "1 central, 0 satellite"}
@@ -49,14 +50,19 @@ def horizon_block(samples, fold, horizon, box, index_root, results):
     conditional = {}
     for code, name in ((0, "continuing"), (1, "merged")):
         mask = train["fate"] == code
-        if np.asarray(weights[:, mask].sum()) > 0:
-            conditional[name] = quantiles(fc.Forecast(delta[mask], target["base"], np.asarray(weights)[:, mask]))
+        w = np.asarray(weights)[:, mask]
+        effective = float(w.sum() ** 2 / np.square(w).sum()) if w.sum() > 0 else 0.0
+        conditional[name] = {"effective_training_objects": round(effective, 1)}
+        if effective >= MIN_EFFECTIVE_SAMPLES:
+            conditional[name].update(quantiles(fc.Forecast(delta[mask], target["base"], w)))
+        else:
+            conditional[name]["not_reported"] = f"fewer than {MIN_EFFECTIVE_SAMPLES} effective training objects"
     outside = [n for n in features
                if not train["f"][n].min() <= target["f"][n][0] <= train["f"][n].max()]
     cell = results["cells"][str(SOURCE)][str(horizon)]["IllustrisTNG"]
     calibrated = cell["models"]["QRF"]
     block = {
-        "target_epoch": {"redshift_age_gyr": round(float(target["age_target"][0]), 3),
+        "target_epoch": {"age_gyr": round(float(target["age_target"][0]), 3),
                          "lead_gyr": round(float(target["dt"][0]), 3)},
         "abstain": bool(outside),
         "abstention_reason": ("inputs outside the training range: " + ", ".join(outside)) if outside else None,
@@ -84,7 +90,7 @@ def main():
         "format": "undistort-descendant-forecast/0.1",
         "status": "example from a simulation; not an observed galaxy and not a validated product",
         "object": {"simulation": "CAMELS IllustrisTNG L25n256 CV", "volume": int(box),
-                   "tree_root_id": root},
+                   "tree_root_id": str(root)},
         "cosmology": {"h": 0.6711, "omega_m": 0.3, "omega_lambda": 0.7},
         "emission_epoch": {"redshift": round(float(target["z"][0]), 4), "age_gyr": round(float(target["age"][0]), 3)},
         "measurements": {n: {"value": round(float(target["f"][n][0]), 4), "unit": UNITS[n]} for n in features},

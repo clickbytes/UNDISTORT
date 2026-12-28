@@ -1,0 +1,201 @@
+{
+ "format": "undistort-descendant-forecast/0.1",
+ "status": "example from a simulation; not an observed galaxy and not a validated product",
+ "object": {
+  "simulation": "CAMELS IllustrisTNG L25n256 CV",
+  "volume": 0,
+  "tree_root_id": "20000000000001542"
+ },
+ "cosmology": {
+  "h": 0.6711,
+  "omega_m": 0.3,
+  "omega_lambda": 0.7
+ },
+ "emission_epoch": {
+  "redshift": 2.002,
+  "age_gyr": 3.362
+ },
+ "measurements": {
+  "logM": {
+   "value": 9.5815,
+   "unit": "log10 Msun"
+  },
+  "logSFR": {
+   "value": 0.5466,
+   "unit": "log10 Msun/yr (floor -3)"
+  },
+  "logZgas": {
+   "value": -1.9793,
+   "unit": "log10 metal mass fraction"
+  },
+  "logZstar": {
+   "value": -2.0843,
+   "unit": "log10 metal mass fraction"
+  },
+  "logR": {
+   "value": 0.4493,
+   "unit": "log10 kpc"
+  },
+  "logSig": {
+   "value": 1.9369,
+   "unit": "log10 km/s"
+  },
+  "g_r": {
+   "value": 0.0753,
+   "unit": "mag"
+  },
+  "U_V": {
+   "value": -0.1149,
+   "unit": "mag"
+  },
+  "logMgas": {
+   "value": 9.6914,
+   "unit": "log10 Msun"
+  },
+  "central": {
+   "value": 1.0,
+   "unit": "1 central, 0 satellite"
+  }
+ },
+ "measurement_model": "O1: catalogue values, no observational degradation",
+ "validity_range": {
+  "logM": [
+   9.0,
+   11.665
+  ],
+  "logSFR": [
+   -3.0,
+   2.736
+  ],
+  "logZgas": [
+   -5.0,
+   -1.221
+  ],
+  "logZstar": [
+   -2.834,
+   -1.315
+  ],
+  "logR": [
+   -0.539,
+   1.24
+  ],
+  "logSig": [
+   1.26,
+   2.63
+  ],
+  "g_r": [
+   -0.194,
+   0.578
+  ],
+  "U_V": [
+   -0.884,
+   0.982
+  ],
+  "logMgas": [
+   6.0,
+   10.881
+  ],
+  "central": [
+   0.0,
+   1.0
+  ]
+ },
+ "forecasts": {
+  "2": {
+   "target_epoch": {
+    "age_gyr": 5.436,
+    "lead_gyr": 2.074
+   },
+   "abstain": false,
+   "abstention_reason": null,
+   "fate_probability": {
+    "continuing": 0.958,
+    "merged": 0.042,
+    "unresolved": 0.0
+   },
+   "log10_descendant_stellar_mass_msun": {
+    "given_resolved": {
+     "q05": 9.815,
+     "q25": 9.904,
+     "q50": 9.965,
+     "q75": 10.066,
+     "q95": 10.34
+    },
+    "given_fate": {
+     "continuing": {
+      "effective_training_objects": 113.7,
+      "q05": 9.815,
+      "q25": 9.898,
+      "q50": 9.962,
+      "q75": 10.06,
+      "q95": 10.241
+     },
+     "merged": {
+      "effective_training_objects": 3.0,
+      "not_reported": "fewer than 20 effective training objects"
+     }
+    }
+   },
+   "calibration": {
+    "sample": "cross-fitted TNG CV, development data",
+    "objects": 7593,
+    "coverage50": 0.507,
+    "coverage90": 0.902,
+    "mean_crps_dex": 0.1538
+   }
+  },
+  "z0": {
+   "target_epoch": {
+    "age_gyr": 14.047,
+    "lead_gyr": 10.685
+   },
+   "abstain": false,
+   "abstention_reason": null,
+   "fate_probability": {
+    "continuing": 0.722,
+    "merged": 0.278,
+    "unresolved": 0.0
+   },
+   "log10_descendant_stellar_mass_msun": {
+    "given_resolved": {
+     "q05": 9.818,
+     "q25": 10.17,
+     "q50": 10.397,
+     "q75": 10.677,
+     "q95": 11.12
+    },
+    "given_fate": {
+     "continuing": {
+      "effective_training_objects": 218.3,
+      "q05": 9.587,
+      "q25": 10.115,
+      "q50": 10.28,
+      "q75": 10.468,
+      "q95": 10.744
+     },
+     "merged": {
+      "effective_training_objects": 79.5,
+      "q05": 10.511,
+      "q25": 10.695,
+      "q50": 10.865,
+      "q75": 11.027,
+      "q95": 11.401
+     }
+    }
+   },
+   "calibration": {
+    "sample": "cross-fitted TNG CV, development data",
+    "objects": 7610,
+    "coverage50": 0.503,
+    "coverage90": 0.906,
+    "mean_crps_dex": 0.2783
+   }
+  }
+ },
+ "not_provided": [
+  "images or morphology",
+  "spatial structure",
+  "the individual true history",
+  "any statement about a real galaxy"
+ ]
+}

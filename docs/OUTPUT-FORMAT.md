@@ -14,7 +14,7 @@ A proposal for how a downstream consumer such as DFID could receive a forecast. 
 | `forecasts.<horizon>.target_epoch` | cosmic age of the target and the lead | "today" means `z0` of the stated cosmology |
 | `forecasts.<horizon>.abstain`, `abstention_reason` | refusal and why | a consumer must not draw a forecast that abstains |
 | `fate_probability` | continuing, merged, unresolved | sums to one |
-| `log10_descendant_stellar_mass_msun` | quantiles, overall and per fate | given that the descendant is identified; "merged" means the remnant, not the original galaxy |
+| `log10_descendant_stellar_mass_msun` | quantiles, overall and per fate | given that the descendant is identified; "merged" means the remnant, not the original galaxy. A per-fate distribution with fewer than 20 effective training objects is not reported |
 | `calibration` | sample, size, coverage of 50 and 90 per cent intervals, mean CRPS | measured on development data only |
 | `not_provided` | what the file must not be used to show | |
 
