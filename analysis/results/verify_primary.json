@@ -1,0 +1,263 @@
+{
+ "note": "same-model second implementation, not an independent review",
+ "own": {
+  "1": {
+   "sample": 7610,
+   "n": 7590,
+   "lineage_groups": 4374,
+   "qrf_crps": 0.1129066921914928,
+   "baseline_crps": 0.15065048718664772,
+   "persistence_crps": 0.16035058268188113,
+   "G": 0.2505388180284637,
+   "G_ci95": [
+    0.23475102471574585,
+    0.26557272031191875
+   ],
+   "qrf_coverage90": 0.9064558629776021,
+   "baseline_coverage90": 0.9007905138339921,
+   "folds": [
+    {
+     "test": [
+      0,
+      9,
+      18
+     ],
+     "qrf_leaf": 5,
+     "baseline": "knn_mass",
+     "baseline_setting": 200
+    },
+    {
+     "test": [
+      1,
+      10,
+      19
+     ],
+     "qrf_leaf": 5,
+     "baseline": "knn_mass",
+     "baseline_setting": 200
+    },
+    {
+     "test": [
+      2,
+      11,
+      20
+     ],
+     "qrf_leaf": 5,
+     "baseline": "knn_mass",
+     "baseline_setting": 200
+    },
+    {
+     "test": [
+      3,
+      12,
+      21
+     ],
+     "qrf_leaf": 5,
+     "baseline": "knn_mass",
+     "baseline_setting": 200
+    },
+    {
+     "test": [
+      4,
+      13,
+      22
+     ],
+     "qrf_leaf": 5,
+     "baseline": "knn_mass",
+     "baseline_setting": 200
+    },
+    {
+     "test": [
+      5,
+      14,
+      23
+     ],
+     "qrf_leaf": 5,
+     "baseline": "knn_mass",
+     "baseline_setting": 200
+    },
+    {
+     "test": [
+      6,
+      15,
+      24
+     ],
+     "qrf_leaf": 5,
+     "baseline": "knn_mass",
+     "baseline_setting": 200
+    },
+    {
+     "test": [
+      7,
+      16,
+      25
+     ],
+     "qrf_leaf": 5,
+     "baseline": "knn_mass",
+     "baseline_setting": 200
+    },
+    {
+     "test": [
+      8,
+      17,
+      26
+     ],
+     "qrf_leaf": 5,
+     "baseline": "knn_mass",
+     "baseline_setting": 200
+    }
+   ]
+  },
+  "2": {
+   "sample": 7610,
+   "n": 7593,
+   "lineage_groups": 4373,
+   "qrf_crps": 0.15396053816430097,
+   "baseline_crps": 0.201610311431706,
+   "persistence_crps": 0.21883200441813255,
+   "G": 0.2363459137036552,
+   "G_ci95": [
+    0.22103128069451902,
+    0.25041905486610216
+   ],
+   "qrf_coverage90": 0.8988542078229949,
+   "baseline_coverage90": 0.8987225075727644,
+   "folds": [
+    {
+     "test": [
+      0,
+      9,
+      18
+     ],
+     "qrf_leaf": 5,
+     "baseline": "knn_mass",
+     "baseline_setting": 200
+    },
+    {
+     "test": [
+      1,
+      10,
+      19
+     ],
+     "qrf_leaf": 5,
+     "baseline": "knn_mass",
+     "baseline_setting": 200
+    },
+    {
+     "test": [
+      2,
+      11,
+      20
+     ],
+     "qrf_leaf": 5,
+     "baseline": "knn_mass",
+     "baseline_setting": 200
+    },
+    {
+     "test": [
+      3,
+      12,
+      21
+     ],
+     "qrf_leaf": 5,
+     "baseline": "knn_mass",
+     "baseline_setting": 200
+    },
+    {
+     "test": [
+      4,
+      13,
+      22
+     ],
+     "qrf_leaf": 5,
+     "baseline": "knn_mass",
+     "baseline_setting": 200
+    },
+    {
+     "test": [
+      5,
+      14,
+      23
+     ],
+     "qrf_leaf": 5,
+     "baseline": "knn_mass",
+     "baseline_setting": 200
+    },
+    {
+     "test": [
+      6,
+      15,
+      24
+     ],
+     "qrf_leaf": 5,
+     "baseline": "knn_mass",
+     "baseline_setting": 200
+    },
+    {
+     "test": [
+      7,
+      16,
+      25
+     ],
+     "qrf_leaf": 5,
+     "baseline": "knn_mass",
+     "baseline_setting": 200
+    },
+    {
+     "test": [
+      8,
+      17,
+      26
+     ],
+     "qrf_leaf": 20,
+     "baseline": "knn_mass",
+     "baseline_setting": 200
+    }
+   ]
+  }
+ },
+ "comparison": {
+  "1": {
+   "pipeline": {
+    "n": 7590,
+    "lineage_groups": 4374,
+    "qrf_crps": 0.11259617656469345,
+    "baseline_crps": 0.15065063536167145,
+    "persistence_crps": 0.16035057604312897,
+    "G": 0.2526007294654846,
+    "qrf_coverage90": 0.9071146249771118,
+    "baseline_coverage90": 0.9007905125617981
+   },
+   "max_label_difference_dex": 5.182785614010754e-07,
+   "checks": {
+    "n_exact": true,
+    "lineage_groups_exact": true,
+    "objects_identical": true,
+    "qrf_crps_within_2pct": true,
+    "baseline_crps_within_2pct": true,
+    "G_within_2_points": true
+   }
+  },
+  "2": {
+   "pipeline": {
+    "n": 7593,
+    "lineage_groups": 4373,
+    "qrf_crps": 0.1537933498620987,
+    "baseline_crps": 0.20161059498786926,
+    "persistence_crps": 0.21883198618888855,
+    "G": 0.23717623949050903,
+    "qrf_coverage90": 0.9020150303840637,
+    "baseline_coverage90": 0.8987225294113159
+   },
+   "max_label_difference_dex": 5.182785614010754e-07,
+   "checks": {
+    "n_exact": true,
+    "lineage_groups_exact": true,
+    "objects_identical": true,
+    "qrf_crps_within_2pct": true,
+    "baseline_crps_within_2pct": true,
+    "G_within_2_points": true
+   }
+  }
+ }
+}
