@@ -17,7 +17,7 @@ Facts below were established on 2026-12-28 from the public CAMELS documentation,
 | Volumes | TNG 27, Astrid 27, SIMBA 22 (CV_4, 6, 10, 18, 23 are not published) |
 | Cosmology | h=0.6711, Omega_m=0.3, Omega_Lambda=0.7, sigma_8=0.8 |
 | Initial gas element mass | 1.27e7 Msun/h, about 1.9e7 Msun (reader) |
-| Snapshot numbering | TNG and SIMBA trees index 34 snapshots as 0 to 33; Astrid uses 0 to 90. [snapshots.json](../analysis/snapshots.json) maps both to catalogue numbers and redshifts. The TNG mapping was verified against catalogue masses at files 060 and 090. |
+| Snapshot numbering | TNG and SIMBA trees index 34 snapshots as 0 to 33; Astrid uses 0 to 90. [snapshots.json](../analysis/snapshots.json) maps both to catalogue numbers and redshifts. The mapping was verified against catalogue masses at files 044 and 060 of CV_0 for all three suites ([result](../analysis/results/mapping.json)). |
 | Units | masses 1e10 Msun/h; SFR Msun/yr; half-mass radius ckpc/h; positions ckpc/h |
 | Selection | stellar mass at least 1e9 Msun at the source snapshot (about 50 initial gas elements); centrals and satellites; no cut on later survival |
 | Fields | listed in `FIELDS` in [camels.py](../analysis/camels.py) |
@@ -28,13 +28,13 @@ All inputs come from the source-snapshot row of one subhalo. `m(x)` below is `x 
 
 | Name | Definition | Floor | Sets |
 |---|---|---|---|
-| `logM` | m(`SubhaloMassType[4]`), bound stellar mass | 1e5 Msun | all |
+| `logM` | m(`SubhaloMassType[4]`), bound stellar mass | 1e6 Msun | all |
 | `logSFR` | `SubhaloSFR`, instantaneous, Msun/yr | 1e-3 | O1, common |
 | `logZgas`, `logZstar` | `SubhaloGasMetallicity`, `SubhaloStarMetallicity`, metal mass fraction | see `camels.py` | O1, common |
 | `logR` | stellar half-mass radius, physical kpc: ckpc/h / (1+z) / h | 0.01 kpc | O1, common |
 | `logSig` | `SubhaloVelDisp`, km/s | 1 | O1, common |
 | `g_r`, `U_V` | differences of `SubhaloStellarPhotometrics` (order U B V K g r i z) | none | O1 (TNG only) |
-| `logMgas` | m(`SubhaloMassInRadType[0]`), gas within twice the stellar half-mass radius | 1e5 Msun | O1, common |
+| `logMgas` | m(`SubhaloMassInRadType[0]`), gas within twice the stellar half-mass radius | 1e6 Msun | O1, common |
 | `central` | 1 if the subhalo is the first subhalo of its FOF group; a simulation label, not an observable | none | O1, common |
 | privileged extras | host M200, dark-matter and total gas mass, Vmax, black-hole mass and rate, wind mass, neighbours within 2000 ckpc/h | per field | O0 (TNG) |
 | target | log10 m(`SubhaloMassType[4]`) of the descendant at the target snapshot | zero mass counts as unresolved | |
