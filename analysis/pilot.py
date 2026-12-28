@@ -358,7 +358,8 @@ def fate_probabilities(train, validation, test, features, seed, jobs):
 def stage_fate(args, samples):
     """Probability of continuing, merging or becoming unresolved."""
     plan, multipliers = ev.fold_plan(PROTOCOL["seed"]), draws()
-    features = {"mass_only": ["logM"], "O1": ev.FEATURES["O1"], "C": ev.FEATURES["C"]}
+    features = {"mass_only": ["logM"], "mass_central": ["logM", "central"], "O1": ev.FEATURES["O1"],
+                "C": ev.FEATURES["C"]}
     out = {}
     for source in SOURCES[:2]:
         for horizon in PROTOCOL["horizons_gyr"]:
@@ -392,6 +393,8 @@ def stage_fate(args, samples):
                 chosen = "O1" if suite == PROTOCOL["train_suite"] else "C"
                 entry["forecast_model"] = chosen
                 entry["vs_mass_only_brier"] = ev.gain(losses[chosen][0], losses["mass_only"][0], box, multipliers)
+                entry["vs_mass_central_brier"] = ev.gain(losses[chosen][0], losses["mass_central"][0], box,
+                                                         multipliers)
                 merged, edges = p[chosen][:, 1], np.linspace(0, 1, 6)
                 entry["merge_reliability"] = [
                     {"bin": [round(float(a), 2), round(float(b), 2)], "n": int(inside.sum()),

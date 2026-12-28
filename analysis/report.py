@@ -203,13 +203,14 @@ def fate_tables(fate):
                 chosen = c["forecast_model"]
                 rows.append([source, horizon, suite, c["n"], "/".join(fmt(x, 2) for x in c["frequency"]),
                              fmt(c["base_rate"]["brier"]), fmt(c["mass_only"]["brier"]), fmt(c[chosen]["brier"]),
-                             fmt(c[chosen]["log_loss"]), percent(c["vs_mass_only_brier"])])
+                             fmt(c[chosen]["log_loss"]), percent(c["vs_mass_only_brier"]),
+                             fmt(c["mass_central"]["brier"]), percent(c["vs_mass_central_brier"])])
                 if source == "44" and horizon in ("2", "z0"):
                     reliability += [[horizon, suite, f"{b['bin'][0]}-{b['bin'][1]}", b["n"], fmt(b["forecast"], 2),
                                      fmt(b["observed"], 2)] for b in c["merge_reliability"]]
     return ["## Fate: continuing / merged / unresolved\n",
             table(["source", "horizon", "suite", "n", "frequencies", "Brier base rate", "Brier mass", "Brier model",
-                   "log loss model", "Brier gain vs mass"], rows),
+                   "log loss model", "Brier gain vs mass", "Brier mass+central", "gain vs mass+central"], rows),
             "\n### Merger probability reliability\n",
             table(["horizon", "suite", "bin", "n", "mean forecast", "observed"], reliability)]
 

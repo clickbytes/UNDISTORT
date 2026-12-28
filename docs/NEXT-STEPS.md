@@ -1,6 +1,6 @@
 # Next steps and resume state
 
-Updated as the work goes. Last update: 2026-12-28, about 22:30, while runs were still in progress.
+Last update: 2026-12-28, after the last run of the session.
 
 ## Where the study stands
 
@@ -12,11 +12,12 @@ Source z = 2 (catalogue file 044), target descendant stellar mass. Full tables: 
 - **The information is there in every suite.** Trained on themselves, SIMBA and ASTRID give 21 to 41 per cent gain over mass and epoch with calibrated intervals (`within_primary.json`). The fitted mapping, not the information, fails to transfer; for central galaxies the transferred forecast is worse than mass alone.
 - **Which measurement adds most to stellar mass, TNG.** At 1 Gyr size and velocity dispersion (15.8 per cent; `central` 12.0); at 2 Gyr `central` (16.1; size and dispersion 12.7); colours and gas mass least (4.5 and 4.8 at 2 Gyr). Observing cost was not quantified: size needs resolved imaging, dispersion needs spectroscopy, and the observable counterpart of `central` is a noisy group membership from a redshift survey, so its value here is an upper limit of unknown looseness.
 - **Synthetic observation operators, 2 Gyr.** The full set costs 16 per cent in CRPS; the information gain falls from 23.7 to 20.3 per cent. Halving the emission-mass error by correction improves the forecast by 0.5 per cent.
+- **Fate.** Mergers are predictable and this transfers, but mass plus `central` explains all of the transferable part. Within TNG the other properties add 20, 15 and 6 per cent at 0.5, 1 and 2 Gyr.
 - **Method.** The forest beats the best other model on the same properties by 5 per cent or more only at 1 Gyr (5.8 per cent).
 
-## Running or queued
+## Not run
 
-Feature groups and fate (`python analysis/pilot.py minimal`, `fate`). Dropped for time: source files 060, 032 and 072 with transfer, SFR target, regimes at other horizons.
+Descendant mass at source files 060, 032 and 072; the SFR target; observation operators at leads other than 2 Gyr; UniverseMachine and a gas-regulator model. Nothing is running or queued.
 
 ## Reproduce
 
