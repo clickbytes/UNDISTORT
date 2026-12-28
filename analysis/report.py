@@ -280,6 +280,20 @@ def within_tables(within):
                    "information gain"], rows)]
 
 
+def own_suite_tables(within):
+    rows = []
+    for suite, by_h in within["cells"].items():
+        for horizon, c in by_h.items():
+            m, k = c["models"], c["contrasts"]
+            rows.append([suite, horizon, c["n"], fmt(m["BEST_mass_epoch"]["crps"]), fmt(m["QRF"]["crps"]),
+                         fmt(m["QRF"]["in90"], 2), percent(k.get("information")),
+                         percent(k.get("information_vs_mass_central")), percent(k.get("common_without_central"))])
+    return ["## Trained and tested inside SIMBA and ASTRID, source file 044 (exploratory)\n",
+            "Common features, cross-fitted on each suite's own volumes.\n",
+            table(["suite", "horizon", "n", "CRPS mass+epoch", "CRPS forest", "cov90", "information gain",
+                   "vs mass+central", "without central"], rows)]
+
+
 def main():
     FIGURES.mkdir(parents=True, exist_ok=True)
     out = ["# Pilot result tables", "",
@@ -299,7 +313,8 @@ def main():
                 figure_coverage(result, source)
                 figure_crps(result, source)
     for name, build in (("fate", fate_tables), ("sfr", sfr_tables), ("regimes", regime_tables),
-                        ("minimal", minimal_tables), ("within", within_tables)):
+                        ("minimal", minimal_tables), ("within", within_tables),
+                        ("within_primary", own_suite_tables)):
         stage = read(name)
         if stage:
             out += build(stage)
