@@ -57,23 +57,24 @@ Nothing has been refuted yet.
 
 ## What stands
 
-7 claims stand: 3 assumed, 4 open.
+8 claims stand: 3 assumed, 2 computed, 3 open.
 
 No claim is derived yet.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Use an explicit FLRW cosmology to map cosmological redshift to emission time and to define a target constant cosmic-time slice.
 - [C-0002](claims/C-0002.md) · assumption, assumed · A versioned merger tree and explicit descendant/merger/disruption rule provide conditional training and retrospective test labels, not measurements of the same distant galaxy today.
 - [C-0003](claims/C-0003.md) · assumption, assumed · At emission the observation depends on the state, propagation, instrument and selection mechanism.
-- [C-0004](claims/C-0004.md) · conjecture, open · For at least one prespecified bulk target and one adjacent pair of forecast horizons, adding emission-time measurements to a fitted baseline will improve a proper predictive score with calibrated uncertainty in held-out simulation volumes.
+- [C-0004](claims/C-0004.md) · conjecture, computed · For at least one prespecified bulk target and one adjacent pair of forecast horizons, adding emission-time measurements to a fitted baseline will improve a proper predictive score with calibrated uncertainty in held-out simulation volumes.
 - [C-0005](claims/C-0005.md) · conjecture, open · A small emission-state descriptor using physically motivated dimensionless ratios can improve prediction of a later observable over standard mass-redshift, main-sequence and gas-regulator baselines in a blind simulation-family holdout.
 - [C-0006](claims/C-0006.md) · conjecture, open · The loss in proper predictive score between nested emission-time observation regimes depends on the target and time horizon; at least one realistic spectral or spatial measurement may materially change the finite-range forecast horizon.
 - [C-0007](claims/C-0007.md) · conjecture, open · A preregistered subset of emission-time observable features may be noninferior to a full realistic-data feature set for selected targets and horizons, subject to equal prediction coverage and measurement cost.
+- [C-0008](claims/C-0008.md) · computation, computed · On CAMELS cosmic-variance volumes at z = 2 (M* at least 1e9 Msun, 27 volumes of each suite), a quantile forest of log10 descendant stellar mass fitted on IllustrisTNG and applied without adaptation to 8,670 to 8,730 ASTRID galaxies has 90…
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which observable or physical dimensionless descriptors transfer between simulation families?<br>Q-0004 How much future forecast skill is lost to each observational operator?<br>Q-0005 What is the smallest measured state sufficient for calibrated prediction?<br>Q-0006 Can stochastic branches, merger identity and unresolved events be bounded?<br>Q-0007 When can chemical clocks improve the forecast independently of selection?<br>Q-0008 What can an external survey validate about the present-epoch predictive distribution?<br>T-0002 Complete the targeted prior-art review and dataset eligibility gate<br>T-0003 Implement and smoke-test the leakage-safe descendant benchmark<br>T-0007 Settle whether the SIMBA cosmic-variance trees carry the catalogue fixed in July 2025 |
+| data (the project can do these unaided) | Q-0003 Which observable or physical dimensionless descriptors transfer between simulation families?<br>Q-0004 How much future forecast skill is lost to each observational operator?<br>Q-0005 What is the smallest measured state sufficient for calibrated prediction?<br>Q-0006 Can stochastic branches, merger identity and unresolved events be bounded?<br>Q-0007 When can chemical clocks improve the forecast independently of selection?<br>Q-0008 What can an external survey validate about the present-epoch predictive distribution?<br>Q-0009 Does a small calibration sample restore a descendant forecast across simulation families?<br>T-0002 Complete the targeted prior-art review and dataset eligibility gate<br>T-0003 Implement and smoke-test the leakage-safe descendant benchmark<br>T-0007 Settle whether the SIMBA cosmic-variance trees carry the catalogue fixed in July 2025 |
 | access | T-0004 Prepare independent blind validation and record availability |
 | active I-0001 | Q-0002 How far can emission-time galaxy measurements forecast descendant bulk properties? |
 | author | T-0005 Review the draft formulation, thresholds and release boundary<br>T-0006 Choose the confirmatory data before any sealed volume is opened<br>T-0008 Note that version/0.1 reached main by fast-forward while pull request 1 was a draft |

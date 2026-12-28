@@ -30,10 +30,11 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0001](../claims/C-0001.md) | A specified cosmology defines the target time coordinate | assumption | assumed | known | not compared |
 | [C-0002](../claims/C-0002.md) | Simulation descendant labels are model-conditional surrogates | assumption | assumed | known | not compared |
 | [C-0003](../claims/C-0003.md) | Observation generation and future evolution must be distinct operators | assumption | assumed | known | not compared |
-| [C-0004](../claims/C-0004.md) | Observable-conditioned descendant forecasts retain target-dependent finite-range skill | conjecture | open | unknown | not compared |
+| [C-0004](../claims/C-0004.md) | Observable-conditioned descendant forecasts retain target-dependent finite-range skill | conjecture | computed | unknown | not compared |
 | [C-0005](../claims/C-0005.md) | Some dimensionless evolutionary descriptors may improve cross-model forecast transfer | conjecture | open | unknown | not compared |
 | [C-0006](../claims/C-0006.md) | Observational degradation can change the horizon of descendant forecast skill | conjecture | open | unknown | not compared |
 | [C-0007](../claims/C-0007.md) | A compact emission-time measurement set may preserve most forecast skill | conjecture | open | unknown | not compared |
+| [C-0008](../claims/C-0008.md) | A descendant-mass forecast fitted on IllustrisTNG is not calibrated on ASTRID, although ASTRID is predictable from itself | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
@@ -48,3 +49,4 @@ The questions this work has not settled, each with what would close it and what 
 | [Q-0006](../questions/Q-0006.md) | Can stochastic branches, merger identity and unresolved events be bounded? | open | actionable · data | Use merger trees and matched shadow runs where available; no matching on future labels; distinguish numerical scatter from physical uncertainty. |
 | [Q-0007](../questions/Q-0007.md) | When can chemical clocks improve the forecast independently of selection? | open | actionable · data | Compare with conventional stellar-population ages, selection and aperture controls; test incremental out-of-sample skill; elemental lines are not isotope ratios. |
 | [Q-0008](../questions/Q-0008.md) | What can an external survey validate about the present-epoch predictive distribution? | open | actionable · data | Forward-selected independent catalogues with matched selection and errors; distinguish distributions from one-to-one descendants; display model dependence and abstentions. |
+| [Q-0009](../questions/Q-0009.md) | Does a small calibration sample restore a descendant forecast across simulation families? | open | actionable · data | On a split fixed before fitting: adapt the TNG forecast with 1, 3 and 9 volumes of the target suite (residual recalibration, then refitting) and score on the remaining volumes. Coverage in 85 to 95 per cent and gain at… |

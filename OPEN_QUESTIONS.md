@@ -48,6 +48,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Forward-selected independent catalogues with matched selection and errors; distinguish distributions from one-to-one descendants; display model dependence and abstentions.
 
+## Q-0009 · Does a small calibration sample restore a descendant forecast across simulation families?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0009.md)
+
+**What would close it.** On a split fixed before fitting: adapt the TNG forecast with 1, 3 and 9 volumes of the target suite (residual recalibration, then refitting) and score on the remaining volumes. Coverage in 85 to 95 per cent and gain at least 5 per cent with one or three volumes would point to calibration; needing as much data as own-suite training would point to a different relation.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002

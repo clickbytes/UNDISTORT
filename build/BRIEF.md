@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 7: 3 assumed, 4 open |
-| Questions | 7 open or proposed, of 8 |
+| Claims | 8: 3 assumed, 2 computed, 3 open |
+| Questions | 8 open or proposed, of 9 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 1: 1 running |
 | Sources | 21: 10 fulltext, 4 abstract, 7 extract |
 | Open tasks | 7, of which 4 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 1 neutral |
+| Changes, by the way each cut | 2 against, 1 for, 1 neutral |
 
 ## What has been overturned
 
@@ -25,10 +25,11 @@ Nothing yet.
 - [C-0001](../claims/C-0001.md) · assumption, assumed · Use an explicit FLRW cosmology to map cosmological redshift to emission time and to define a target constant cosmic-time slice. Peculiar velocities, gravitational shifts and cosmology uncertainty are separate nuisance terms. This is a modelling convention, no…
 - [C-0002](../claims/C-0002.md) · assumption, assumed · A versioned merger tree and explicit descendant/merger/disruption rule provide conditional training and retrospective test labels, not measurements of the same distant galaxy today.
 - [C-0003](../claims/C-0003.md) · assumption, assumed · At emission the observation depends on the state, propagation, instrument and selection mechanism. Later evolution depends on physical state, environment and uncertain events. Conditional distributions, not exact inversion, are the target.
-- [C-0004](../claims/C-0004.md) · conjecture, open · For at least one prespecified bulk target and one adjacent pair of forecast horizons, adding emission-time measurements to a fitted baseline will improve a proper predictive score with calibrated uncertainty in held-out simulation volumes. Whether skill trans…
+- [C-0004](../claims/C-0004.md) · conjecture, computed · For at least one prespecified bulk target and one adjacent pair of forecast horizons, adding emission-time measurements to a fitted baseline will improve a proper predictive score with calibrated uncertainty in held-out simulation volumes. Whether skill trans…
 - [C-0005](../claims/C-0005.md) · conjecture, open · A small emission-state descriptor using physically motivated dimensionless ratios can improve prediction of a later observable over standard mass-redshift, main-sequence and gas-regulator baselines in a blind simulation-family holdout.
 - [C-0006](../claims/C-0006.md) · conjecture, open · The loss in proper predictive score between nested emission-time observation regimes depends on the target and time horizon; at least one realistic spectral or spatial measurement may materially change the finite-range forecast horizon.
 - [C-0007](../claims/C-0007.md) · conjecture, open · A preregistered subset of emission-time observable features may be noninferior to a full realistic-data feature set for selected targets and horizons, subject to equal prediction coverage and measurement cost.
+- [C-0008](../claims/C-0008.md) · computation, computed · On CAMELS cosmic-variance volumes at z = 2 (M* at least 1e9 Msun, 27 volumes of each suite), a quantile forest of log10 descendant stellar mass fitted on IllustrisTNG and applied without adaptation to 8,670 to 8,730 ASTRID galaxies has 90 per cent intervals c…
 
 ## Open questions
 
@@ -41,6 +42,7 @@ Nothing yet.
 | [Q-0006](../questions/Q-0006.md) | Can stochastic branches, merger identity and unresolved events be bounded? | open | actionable · data | Use merger trees and matched shadow runs where available; no matching on future labels; distinguish numerical scatter from physical uncertainty. |
 | [Q-0007](../questions/Q-0007.md) | When can chemical clocks improve the forecast independently of selection? | open | actionable · data | Compare with conventional stellar-population ages, selection and aperture controls; test incremental out-of-sample skill; elemental lines are not isotope ratios. |
 | [Q-0008](../questions/Q-0008.md) | What can an external survey validate about the present-epoch predictive distribution? | open | actionable · data | Forward-selected independent catalogues with matched selection and errors; distinguish distributions from one-to-one descendants; display model dependence and abstentions. |
+| [Q-0009](../questions/Q-0009.md) | Does a small calibration sample restore a descendant forecast across simulation families? | open | actionable · data | On a split fixed before fitting: adapt the TNG forecast with 1, 3 and 9 volumes of the target suite (residual recalibration, then refitting) and score on the remaining volumes. Coverage in 85 to 95 per cent and gain at… |
 
 ## Iterations under way
 
