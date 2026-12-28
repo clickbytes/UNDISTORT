@@ -1,0 +1,33 @@
+{
+ "stage": "synthetic",
+ "protocol": "UNDISTORT-I-0001-pilot-1",
+ "git_head": "d17e4acf925819db59a421ac37a4ff7bdc28b54d",
+ "code_sha256": "7758464e99bd844f131b8e4eec3ac2a80a892f514d3dd6cf78ea8dc0b2db9dab",
+ "versions": {
+  "python": "3.12.10",
+  "numpy": "2.6.0",
+  "sklearn": "1.10.0"
+ },
+ "runtime_s": 0.0,
+ "positive_control": {
+  "gain": 0.7713787453177718,
+  "low": 0.7612149989903157,
+  "high": 0.7805450451759638,
+  "se": 0.005037321072433086,
+  "box_wins": 27,
+  "boxes": 27
+ },
+ "no_signal_control": {
+  "gain": 0.0010167323201012435,
+  "low": -0.003621545154303879,
+  "high": 0.0054178212079703724,
+  "se": 0.002321412036891878,
+  "box_wins": 14,
+  "boxes": 27
+ },
+ "expected": {
+  "positive_control": "gain > 0.4",
+  "no_signal_control": "|gain| < 0.05"
+ },
+ "passed": true
+}

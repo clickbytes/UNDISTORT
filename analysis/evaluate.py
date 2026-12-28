@@ -66,10 +66,14 @@ def permuted(f, rng, bins=3):
 def gather(samples, boxes, source, horizon, regime="O1", seed=0, target="mass", select=False, resolved=True):
     """Concatenate objects of the given boxes, observed under a regime.
 
+    `persist` is the no-change value. `base` is what learned models are shifted by:
+    the measured mass for the mass target, zero for SFR, so that a mass-only model
+    of SFR is not secretly shifted by the measured SFR.
+
     With `resolved=False` every source object is kept (for fate forecasts) and the
     target of an unresolved object stays undefined.
     """
-    columns, meta = {}, {k: [] for k in ("y", "base", "box", "root", "fate", "true_logM", "dt", "age", "age_target", "z")}
+    columns, meta = {}, {k: [] for k in ("y", "base", "persist", "box", "root", "fate", "true_logM", "dt", "age", "age_target", "z")}
     # A suite may lack published volumes; those contribute no objects.
     for box in (b for b in boxes if b in samples):
         sample = samples[box][source]
@@ -85,9 +89,11 @@ def gather(samples, boxes, source, horizon, regime="O1", seed=0, target="mass", 
         if target == "mass":
             meta["y"].append(label["y_mass"][keep])
             meta["base"].append(seen["logM"][keep])
+            meta["persist"].append(seen["logM"][keep])
         else:
             meta["y"].append(label["y_sfr"][keep])
-            meta["base"].append(np.log10(1 + 10 ** seen["logSFR"][keep]))
+            meta["base"].append(np.zeros(int(keep.sum())))
+            meta["persist"].append(np.log10(1 + 10 ** seen["logSFR"][keep]))
         meta["box"].append(np.full(n, box))
         meta["root"].append(label["root"][keep])
         meta["fate"].append(label["fate"][keep])
@@ -108,7 +114,7 @@ def _point_model(name, calibration):
     """A deterministic predictor turned into a distribution by calibration residuals."""
     def point(part):
         if name == "B1_persist":
-            return part["base"]
+            return part["persist"]
         start, sfr = part["f"]["logM"], part["f"]["logSFR"]
         if name == "B3_mainseq":
             return fc.main_sequence_log_mass(start, part["age"][0], part["age_target"][0])
@@ -172,7 +178,7 @@ def correct_mass(parts, tests):
         better = degrade.shrinkage(truth, seen, part["f"]["logM"])
         part["rmse_before"] = (part["f"]["logM"] - part["true_logM"]) ** 2
         part["rmse_after"] = (better - part["true_logM"]) ** 2
-        part["f"]["logM"], part["base"] = better, better
+        part["f"]["logM"], part["base"], part["persist"] = better, better, better
 
 
 def run_fold(train_samples, test_samples, fold, source, horizon, models, *, regime="O1", seed=0,
@@ -213,7 +219,7 @@ def run_cell(train_samples, test_samples, plan, source, horizon, models, **optio
         info.append(fold_info)
         for suite, by_model in results.items():
             store = meta.setdefault(suite, {})
-            for key in ("y", "base", "box", "root", "fate", "true_logM", "dt", "rmse_before", "rmse_after"):
+            for key in ("y", "base", "persist", "box", "root", "fate", "true_logM", "dt", "rmse_before", "rmse_after"):
                 if key in tests[suite]:
                     store.setdefault(key, []).append(tests[suite][key])
             for name in ("logM", "logSFR", "central"):

@@ -31,6 +31,15 @@ SOURCES = [PROTOCOL["primary_source_file"], *PROTOCOL["secondary_source_files"]]
 GROUPS = {"sfr": ["logSFR"], "metals": ["logZgas", "logZstar"], "size_kinematics": ["logR", "logSig"],
           "colors": ["g_r", "U_V"], "gas_mass": ["logMgas"], "environment": ["central"]}
 REDUCED = ("B1_persist", "B1_knn", "B1_forest", "B3_mainseq", "QRF")
+# Use colours or wind mass, which SIMBA and ASTRID trees carry only as placeholders.
+NOT_TRANSFERABLE = ("QRF", "QRF_O0", "QRF_shuffled", "B2_knn", "B2_ridge", "BEST_same_input", "BEST_all")
+
+
+def transferable(scores):
+    """Drop, for every transfer suite, the models whose inputs are meaningless there."""
+    return {suite: {m: v for m, v in models.items()
+                    if suite == PROTOCOL["train_suite"] or m not in NOT_TRANSFERABLE}
+            for suite, models in scores.items()}
 
 
 def load(suite, boxes=range(ev.BOXES), sources=SOURCES):
@@ -92,7 +101,11 @@ def cell_table(scores, meta, multipliers, subgroups=True, transfer=False):
 
 
 def subgroup_table(scores, meta, multipliers, proposed):
-    """Calibration and gain of the proposed forest in groups defined by emission measurements."""
+    """Calibration and gain of the proposed forest in subgroups.
+
+    Mass, star formation and central flag are emission-time groups; the two outcome
+    groups are defined by the later history and are diagnostic only.
+    """
     mass, ssfr = meta["seen_logM"], meta["seen_logSFR"] - meta["seen_logM"]
     groups = {"logM_9.0_9.5": mass < 9.5, "logM_9.5_10": (mass >= 9.5) & (mass < 10), "logM_above_10": mass >= 10,
               "central": meta["seen_central"] == 1, "satellite": meta["seen_central"] == 0,
@@ -142,7 +155,7 @@ def save(name, payload, started, raw=None):
                               cwd=fetch.ROOT, capture_output=True, text=True).stdout.strip()
     code = hashlib.sha256(b"".join((HERE / f).read_bytes().replace(b"\r\n", b"\n") for f in
                                    ("camels.py", "degrade.py", "evaluate.py", "forecast.py", "pilot.py",
-                                    "protocol.json"))).hexdigest()
+                                    "protocol.json", "snapshots.json"))).hexdigest()
     import sklearn
     payload = {"stage": name, "protocol": PROTOCOL["id"], "git_head": revision, "code_sha256": code,
                "versions": {"python": platform.python_version(), "numpy": np.__version__,
@@ -166,24 +179,33 @@ def stage_main(args, samples):
     """Every source epoch and horizon: TNG cross-fit, zero-fit transfer to SIMBA and ASTRID."""
     plan, multipliers = ev.fold_plan(PROTOCOL["seed"]), draws()
     extra = {"QRF_O0": ev.FEATURES["O0"], "QRF_C": ev.FEATURES["C"], "QRF_INV": ev.FEATURES["INV"],
-             "QRF_shuffled": ["logM"] + ["perm_" + n for n in ev.FEATURES["O1"][1:]]}
+             "QRF_shuffled": ["logM"] + ["perm_" + n for n in ev.FEATURES["O1"][1:]],
+             # Added after the audit: what does the simulator's central flag contribute?
+             "B1_forest_central": ["logM", "central"],
+             "QRF_C_nocentral": [n for n in ev.FEATURES["C"] if n != "central"],
+             "QRF_C_shuffled": ["logM"] + ["perm_" + n for n in ev.FEATURES["C"][1:]]}
     models = ev.roster(ev.FEATURES["O1"], extra)
     cells = {}
-    for source in SOURCES:
-        for horizon in PROTOCOL["horizons_gyr"]:
+    for source in args.sources:
+        for horizon in args.horizons or PROTOCOL["horizons_gyr"]:
             if horizon not in samples["IllustrisTNG"][0][source]["horizons"]:
                 cells.setdefault(str(source), {})[str(horizon)] = {"status": "unsupported epoch"}
                 continue
             start = time.time()
             scores, meta, info = ev.run_cell(samples["IllustrisTNG"], samples, plan, source, horizon, models,
                                              seed=PROTOCOL["seed"], jobs=args.jobs)
+            scores = transferable(scores)
             entry = {suite: cell_table(scores[suite], meta[suite], multipliers,
                                        transfer=suite != PROTOCOL["train_suite"]) for suite in scores}
             for suite in entry:
                 part = entry[suite]["models"]
                 extra_contrasts = {"common_features": ("QRF_C", "B1_forest"), "invariants": ("QRF_INV", "B1_forest"),
                                    "invariants_vs_common": ("QRF_INV", "QRF_C"), "privileged": ("QRF_O0", "QRF"),
-                                   "shuffled_control": ("QRF_shuffled", "B1_forest")}
+                                   "shuffled_control": ("QRF_shuffled", "B1_forest"),
+                                   "shuffled_control_common": ("QRF_C_shuffled", "B1_forest"),
+                                   "information_vs_mass_central": (entry[suite]["proposed_model"],
+                                                                   "B1_forest_central"),
+                                   "common_without_central": ("QRF_C_nocentral", "BEST_mass_epoch")}
                 for label, (a, b) in extra_contrasts.items():
                     if a in part and b in part:
                         entry[suite]["contrasts"][label] = ev.gain(scores[suite][a]["crps"], scores[suite][b]["crps"],
@@ -199,7 +221,8 @@ def stage_main(args, samples):
         for suite in samples:
             table = {h: c[suite] for h, c in by_h.items() if suite in c}
             names = PROTOCOL["contrasts" if suite == PROTOCOL["train_suite"] else "transfer_contrasts"]
-            horizons[f"{source}/{suite}"] = {name: operational_horizon(table, PROTOCOL["horizons_gyr"], name)
+            horizons[f"{source}/{suite}"] = {name: operational_horizon(table, args.horizons or PROTOCOL["horizons_gyr"],
+                                                                       name)
                                              for name in names}
     return {"cells": cells, "operational_horizons": horizons}
 
@@ -229,7 +252,8 @@ def stage_regimes(args, samples):
     plan, multipliers = ev.fold_plan(PROTOCOL["seed"]), draws()
     source, tng, out = PROTOCOL["primary_source_file"], samples["IllustrisTNG"], {}
     models = {k: v for k, v in ev.roster(ev.FEATURES["O1"]).items() if k in REDUCED}
-    for horizon in (1, 2, 5, "z0"):
+    models["B1_forest_central"] = ["logM", "central"]
+    for horizon in args.horizons or (2, 1, 5, "z0"):
         reference, cells = None, {}
         variants = [(r, {}) for r in degrade.REGIMES]
         variants += [(r, {"correct": True}) for r in ("noise_mass", "O2")] + [("O2", {"select": True})]
@@ -240,6 +264,8 @@ def stage_regimes(args, samples):
             s, m = scores["IllustrisTNG"], meta["IllustrisTNG"]
             box = m["box"].astype(int)
             cell = cell_table(s, m, multipliers, subgroups=False)
+            cell["contrasts"]["information_vs_mass_central"] = ev.gain(
+                s["QRF"]["crps"], s["B1_forest_central"]["crps"], box, multipliers)
             if regime == "O1":
                 reference = (s, m)
             if not options.get("select"):
@@ -303,6 +329,7 @@ def stage_sfr(args, samples):
                 continue
             scores, meta, _ = ev.run_cell(samples["IllustrisTNG"], samples, plan, source, horizon, models,
                                           seed=PROTOCOL["seed"], jobs=args.jobs, target="sfr")
+            scores = transferable(scores)
             out.setdefault(str(source), {})[str(horizon)] = {
                 suite: cell_table(scores[suite], meta[suite], multipliers, subgroups=False,
                                   transfer=suite != PROTOCOL["train_suite"]) for suite in scores}
@@ -389,6 +416,7 @@ def synthetic_run(args):
     out["expected"] = {"positive_control": "gain > 0.4", "no_signal_control": "|gain| < 0.05"}
     out["passed"] = out["positive_control"]["gain"] > 0.4 and abs(out["no_signal_control"]["gain"]) < 0.05
     print(json.dumps(out, indent=1))
+    save("synthetic", dict(out), time.time())
     return 0 if out["passed"] else 1
 
 
@@ -400,10 +428,19 @@ def main(argv=None):
     parser.add_argument("--jobs", type=int, default=8)
     parser.add_argument("--raw", default=str(fetch.ROOT / "data" / "external" / "derived"))
     parser.add_argument("--suites", help="comma-separated subset including the training suite; for partial data")
+    parser.add_argument("--sources", default=",".join(map(str, SOURCES)), help="source catalogue files (main stage)")
+    parser.add_argument("--horizons", help="comma-separated horizons for main and regimes, e.g. 2,1")
+    parser.add_argument("--tag", default="", help="suffix of the result file, so partial runs do not overwrite")
+    parser.add_argument("--wide-grid", action="store_true", help="sensitivity: wider neighbour and leaf-size grids")
     args = parser.parse_args(argv)
     if args.stage == "synthetic":
         return synthetic_run(args)
     started = time.time()
+    args.sources = [int(s) for s in args.sources.split(",")]
+    args.horizons = [h if h == "z0" else float(h) if "." in h else int(h)
+                     for h in args.horizons.split(",")] if args.horizons else None
+    if args.wide_grid:
+        fc.GRID.update({"forest": (5, 20, 50, 100, 200, 400), "knn": (25, 50, 100, 200, 400, 800)})
     suites = ["IllustrisTNG"] if args.stage in ("regimes", "minimal") else ["IllustrisTNG", "SIMBA", "Astrid"]
     if args.suites:
         suites = [s for s in suites if s in args.suites.split(",")]
@@ -413,7 +450,8 @@ def main(argv=None):
                          for s in SOURCES} for suite in suites}
         save("support", {"cells": table}, started)
         return 0
-    save(args.stage, {"suites": suites, **stages[args.stage](args, samples)}, started, args.raw)
+    save(args.stage + args.tag,
+         {"suites": suites, "grid": fc.GRID, **stages[args.stage](args, samples)}, started, args.raw)
     return 0
 
 

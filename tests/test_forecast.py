@@ -136,5 +136,15 @@ class EndToEnd(unittest.TestCase):
         self.assertGreater(self.score(0.0, leak=True), 0.4)
 
 
+class SfrShift(unittest.TestCase):
+    def test_learned_models_are_not_shifted_by_emission_sfr(self):
+        samples = synthetic.toy_samples(3, (1,))
+        sfr = ev.gather(samples, [0, 1], 44, 1, target="sfr")
+        mass = ev.gather(samples, [0, 1], 44, 1)
+        self.assertTrue((sfr["base"] == 0).all())
+        self.assertTrue((sfr["persist"] > 0).any())
+        self.assertTrue((mass["base"] == mass["persist"]).all())
+
+
 if __name__ == "__main__":
     unittest.main()
