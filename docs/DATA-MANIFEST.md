@@ -22,7 +22,27 @@ Facts below were established on 2026-12-28 from the public CAMELS documentation,
 | Selection | stellar mass at least 1e9 Msun at the source snapshot (about 50 initial gas elements); centrals and satellites; no cut on later survival |
 | Fields | listed in `FIELDS` in [camels.py](../analysis/camels.py) |
 
-Known defects: CAMELS states that SIMBA `SubhaloStellarPhotometrics` and `WindMass` are meaningless. A CAMELS notice of July 2025 reports a fixed FOF/Subfind bug in SIMBA CV and 1P; the SIMBA tree files used here are dated 2023-05 (reader), and whether they carry the old catalogue is unknown.
+### Model inputs and targets
+
+All inputs come from the source-snapshot row of one subhalo. `m(x)` below is `x * 1e10 / h` in Msun; logarithms are base 10.
+
+| Name | Definition | Floor | Sets |
+|---|---|---|---|
+| `logM` | m(`SubhaloMassType[4]`), bound stellar mass | 1e5 Msun | all |
+| `logSFR` | `SubhaloSFR`, instantaneous, Msun/yr | 1e-3 | O1, common |
+| `logZgas`, `logZstar` | `SubhaloGasMetallicity`, `SubhaloStarMetallicity`, metal mass fraction | see `camels.py` | O1, common |
+| `logR` | stellar half-mass radius, physical kpc: ckpc/h / (1+z) / h | 0.01 kpc | O1, common |
+| `logSig` | `SubhaloVelDisp`, km/s | 1 | O1, common |
+| `g_r`, `U_V` | differences of `SubhaloStellarPhotometrics` (order U B V K g r i z) | none | O1 (TNG only) |
+| `logMgas` | m(`SubhaloMassInRadType[0]`), gas within twice the stellar half-mass radius | 1e5 Msun | O1, common |
+| `central` | 1 if the subhalo is the first subhalo of its FOF group; a simulation label, not an observable | none | O1, common |
+| privileged extras | host M200, dark-matter and total gas mass, Vmax, black-hole mass and rate, wind mass, neighbours within 2000 ckpc/h | per field | O0 (TNG) |
+| target | log10 m(`SubhaloMassType[4]`) of the descendant at the target snapshot | zero mass counts as unresolved | |
+| secondary target | log10(1 + SFR) of the descendant | | |
+
+Cosmic age is computed for flat matter plus Lambda with radiation neglected. SIMBA and ASTRID trees hold placeholder magnitudes and zero wind mass, so models using them are reported for TNG only.
+
+Known defects: CAMELS states that SIMBA `SubhaloStellarPhotometrics` and `WindMass` are meaningless. A CAMELS notice of July 2025 reports a fixed FOF/Subfind bug in SIMBA CV and 1P. The SIMBA tree files are dated 2023-05 (reader), but their particle-type masses match the catalogues now on the server row by row at files 044 and 060 of CV_0 (`python analysis/check_mapping.py`, [result](../analysis/results/mapping.json)). Other fields and volumes were not compared.
 
 The full TNG CV_0 tree (`sha256 a9023ce3...6f71`, also registered) is the file ASAP pinned. Column files cut from it locally and read remotely are byte-identical, which checks the range-read route on that one volume.
 
