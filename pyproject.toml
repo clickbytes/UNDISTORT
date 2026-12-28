@@ -7,7 +7,12 @@ requires-python = ">=3.10"
 # The framework itself (tools/, build.py, research.py, init.py) runs on the standard
 # library and needs nothing installed. Add here what the analyses need, and pin it:
 # `uv lock`, then `uv sync --locked`.
-dependencies = []
+dependencies = [
+    "h5py>=3.16.0",
+    "matplotlib>=3.10.9",
+    "numpy>=2.2.6",
+    "scikit-learn>=1.7.2",
+]
 
 [dependency-groups]
 # pytest is optional: the tests are plain unittest and `python build.py --test` runs them without it.
