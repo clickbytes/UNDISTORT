@@ -2,28 +2,38 @@
 
 **Version:** 0.1.0
 
-**Status:** a research programme, not a confirmed theory. Unpublished and not peer reviewed.
-
-This file holds the current formulation and nothing else: no number that a record holds, no history. A change to the statement below is a decision (`decisions/`) with `formulation: changed`; the version that introduced it shows it in [VERSIONS.md](VERSIONS.md). A new result that leaves the statement unchanged is recorded without that field.
+**Status:** draft research programme; no empirical result, no peer review.
 
 ## Statement
 
-*Not yet written.* State what is proposed in a few sentences that an observation, a computation or a proof could count against. Q-0001 asks for it and T-0001 is the task.
+UNDISTORT investigates whether observations of a galaxy at its emission epoch retain measurable, target-dependent information about its later physical state, beyond standard population trends. It tests whether a calibrated probabilistic evolution model can exploit that information, how observational degradation changes the operational forecast horizon, and whether compact, physically motivated descriptors transfer across independent simulation models. A predicted state at the present cosmic epoch is a conditional scenario distribution, not an observation of that galaxy today.
 
 ## What is assumed
 
-Each assumption is a claim of type `assumption` with status `assumed`, kept apart from what is derived or computed. List their identifiers here once they exist.
+- C-0001: specified cosmology and target time coordinate.
+- C-0002: model-conditional descendant labels and explicit identity/fate.
+- C-0003: distinct observation and evolution operators.
+
+C-0004 through C-0007 are open conjectures, not findings. Existing astrophysics supplies physical constraints and comparators; no universal matter timeline, new force, or exact reversibility is assumed.
 
 ## What would refute it
 
-The observations that would end the hypothesis, as distinct from the ones that would end a single claim. Written before the results they concern, dated, and never reworded after a result without a decision saying so.
+The primary conjecture loses support if valid, eligible, held-out tests show no material calibrated increment over strong baselines for the prespecified targets and adjacent horizons, or if gains fail the transfer test. Failure of an independent rendering check restricts any apparent distortion effect to that mock generator. A candidate invariant or sufficient descriptor is rejected when it fails its prespecified blind-family, ablation or subgroup tests. Missing data, contaminated splits and invalid controls are blocked/failed methods, not falsification. See I-0001 for the frozen pilot protocol once approved.
 
 ## What is meant by the words
 
-Each term is defined once, where it is introduced. When a word has several meanings that the evidence can reach separately, name them here and make every claim say which one it reaches.
+- **Emission state:** latent state on a specified emission-epoch slice; extended sources may need a light-cone approximation. Redshift determines lookback only within an adopted cosmology and uncertainty model.
+- **Distortion:** propagation, dust, projection, selection and measurement operators degrading information. Finite light travel is a time separation, not a removable optical distortion.
+- **Later state:** descendant/fate on a specified later cosmic-time slice (e.g. z=0), with an ensemble of possible mergers and events. There is no unique observer-independent remote now.
+- **Horizon:** operational, target-, data-, model-, baseline- and tolerance-dependent loss of calibrated out-of-sample predictive skill. Not claimed as a universal physical constant.
+- **Invariant:** a candidate predictive relation robust within declared domains; it need not be a conserved quantity. **Information:** skill measured by proper scores, not an assertion of mutual information in a finite fitted model.
 
 ## What remains
 
-The queue of the programme: the open questions in the order they should be taken, each with the first step that would decide it. The full list is generated in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md); this section holds only the order and the reason for it.
+1. Q-0002: forecast horizon (first iteration).
+2. Q-0003 and Q-0004: transferable descriptors and observation-information ablations.
+3. Q-0005: minimal adequate measured state.
+4. Q-0006 and Q-0007: stochastic branch limits and chemistry.
+5. Q-0008: independent survey validation, then conditional visualizations.
 
-1. Q-0001: the first formulation.
+See [Research roadmap](docs/ROADMAP-RESEARCH.md), [prior art](docs/PRIOR-ART.md), [benchmark](docs/BENCHMARK.md) and [ASAP integration](docs/ASAP-INTEGRATION.md).

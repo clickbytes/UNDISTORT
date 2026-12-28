@@ -5,3 +5,5 @@ What changed in what a reader is given, by version. Every entry says which way i
 Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. Whether the formulation in HYPOTHESIS.md changed is not in the number: a decision record says so, and [VERSIONS.md](VERSIONS.md) shows it. `1.0.0` is reserved for the first formulation with explicit assumptions, its core claims derived, and at least one falsifiable prediction that was not put in by hand. Tooling and rules take no number. A version is in progress until this file has a section for it.
 
 ## Unreleased
+
+- [neutral] D-0002 drafts the first falsifiable formulation, separates observation from physical evolution, selects Q-0002, and sets a prior-art-first benchmark. No scientific result or overturned claim.

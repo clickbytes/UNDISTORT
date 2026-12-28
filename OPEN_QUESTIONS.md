@@ -4,12 +4,50 @@
 
 Generated from the question records in `questions/`: where the thinking forks, what would close each fork, and what it needs.
 
-## Q-0001 · What is the hypothesis, stated so that an observation could refute it?
+## Q-0002 · How far can emission-time galaxy measurements forecast descendant bulk properties?
 
-**Status:** proposed · **Needs:** author · [record](questions/Q-0001.md)
+**Status:** open · **Needs:** data · [record](questions/Q-0002.md)
 
-**What would close it.** A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by naming that decision in `answered_by`.
+**Under way in:** I-0001
+
+**What would close it.** I-0001 protocol: dataset eligibility, lineage-safe splits, blind holdout, strong baseline and horizon-specific score curves. Distinguish within-model skill from cross-family transfer.
+
+## Q-0003 · Which observable or physical dimensionless descriptors transfer between simulation families?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0003.md)
+
+**What would close it.** Freeze candidate definitions on development data; compare to S-0005 through S-0008 on unseen families; require held-out gain and report all candidates.
+
+## Q-0004 · How much future forecast skill is lost to each observational operator?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0004.md)
+
+**What would close it.** Matched synthetic observations at varying apertures, dust, PSF, noise, wavelength and selection on the same galaxies, independent mock generator holdout, common-support estimates.
+
+## Q-0005 · What is the smallest measured state sufficient for calibrated prediction?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0005.md)
+
+**What would close it.** Nested feature ablation and conditional noninferiority on untouched lineage/volume/family holdouts; quantify worst supported subgroup.
+
+## Q-0006 · Can stochastic branches, merger identity and unresolved events be bounded?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0006.md)
+
+**What would close it.** Use merger trees and matched shadow runs where available; no matching on future labels; distinguish numerical scatter from physical uncertainty.
+
+## Q-0007 · When can chemical clocks improve the forecast independently of selection?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0007.md)
+
+**What would close it.** Compare with conventional stellar-population ages, selection and aperture controls; test incremental out-of-sample skill; elemental lines are not isotope ratios.
+
+## Q-0008 · What can an external survey validate about the present-epoch predictive distribution?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0008.md)
+
+**What would close it.** Forward-selected independent catalogues with matched selection and errors; distinguish distributions from one-to-one descendants; display model dependence and abstentions.
 
 ## Settled
 
-None yet.
+- [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002

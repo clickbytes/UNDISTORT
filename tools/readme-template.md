@@ -1,5 +1,7 @@
 # UNDISTORT
 
+[Research roadmap](docs/ROADMAP-RESEARCH.md) · [Benchmark](docs/BENCHMARK.md) · [Prior-art gate](docs/PRIOR-ART.md) · [ASAP dependency](docs/ASAP-INTEGRATION.md)
+
 ## Ask your assistant
 
 - “Continue from the last handoff. Tell me what changed and which decision needs me.”

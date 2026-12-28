@@ -8,17 +8,18 @@ clickbytes
 
 ## Abstract
 
-*Not yet written.* State the question, what the records support and what they do not. An abstract says the results that run against the hypothesis in the same paragraph as those that run for it.
+Light from distant galaxies records earlier emission epochs. UNDISTORT proposes a retrospective, probabilistic forecast benchmark to test which later galaxy properties can be inferred from those observations beyond existing baselines, how observational loss affects forecast skill, and whether physically motivated descriptors transfer across simulations. The proposed evaluation separates observation, dynamics and population selection and reports model-dependent scenario distributions rather than a unique remote present. Relevant literature already addresses population evolution, inverse inference, stochastic histories and mock observations. No benchmark has run; novelty, forecast limits and astrophysical validity remain unestablished.
 
 ## 1. The hypothesis
 
-*Not yet written.* The formulation is kept in `HYPOTHESIS.md`; this section argues for it. Prose here explains and connects. It never adds a claim: a claim is a record, and the tables below are rendered from the records.
+The formulation, assumptions and falsification criteria are in [HYPOTHESIS.md](../HYPOTHESIS.md). The prospective benchmark is described in [docs/BENCHMARK.md](../docs/BENCHMARK.md). This is a proposed test of forecast skill, not a reconstruction result. Literature precedents include galaxy evolution models [@behroozi2019; @speagle2014; @lilly2013], stochastic dynamics [@genel2019; @behera2025], inverse inference and transport [@archaeology2026; @takeuchi2026], and synthetic observations [@nanni2022; @zhou2025]. The prior-art gate remains open.
 
 ### 1.1 Decisions in force
 
 | Id | Decision | Date |
 | --- | --- | --- |
 | [D-0001](../decisions/D-0001.md) | The project is kept as a research compendium of records, with one validator and generated views | 2026-12-28 |
+| [D-0002](../decisions/D-0002.md) | Define UNDISTORT as a forecast-information research programme | 2026-12-28 |
 
 ## 2. Claims and their evidence
 
@@ -26,7 +27,13 @@ Every claim of this paper is listed here with its type, its status, whether it w
 
 | Id | Claim | Type | Status | Novelty | Against its source |
 | --- | --- | --- | --- | --- | --- |
-| | No claim is recorded yet. | | | | |
+| [C-0001](../claims/C-0001.md) | A specified cosmology defines the target time coordinate | assumption | assumed | known | not compared |
+| [C-0002](../claims/C-0002.md) | Simulation descendant labels are model-conditional surrogates | assumption | assumed | known | not compared |
+| [C-0003](../claims/C-0003.md) | Observation generation and future evolution must be distinct operators | assumption | assumed | known | not compared |
+| [C-0004](../claims/C-0004.md) | Observable-conditioned descendant forecasts retain target-dependent finite-range skill | conjecture | open | unknown | not compared |
+| [C-0005](../claims/C-0005.md) | Some dimensionless evolutionary descriptors may improve cross-model forecast transfer | conjecture | open | unknown | not compared |
+| [C-0006](../claims/C-0006.md) | Observational degradation can change the horizon of descendant forecast skill | conjecture | open | unknown | not compared |
+| [C-0007](../claims/C-0007.md) | A compact emission-time measurement set may preserve most forecast skill | conjecture | open | unknown | not compared |
 
 ## 3. What is open
 
@@ -34,4 +41,10 @@ The questions this work has not settled, each with what would close it and what 
 
 | Id | Question | Status | Needs or iteration | What would close it |
 | --- | --- | --- | --- | --- |
-| [Q-0001](../questions/Q-0001.md) | What is the hypothesis, stated so that an observation could refute it? | proposed | blocked · author | A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by nami… |
+| [Q-0002](../questions/Q-0002.md) | How far can emission-time galaxy measurements forecast descendant bulk properties? | open | active · I-0001 | I-0001 protocol: dataset eligibility, lineage-safe splits, blind holdout, strong baseline and horizon-specific score curves. Distinguish within-model skill from cross-family transfer. |
+| [Q-0003](../questions/Q-0003.md) | Which observable or physical dimensionless descriptors transfer between simulation families? | open | actionable · data | Freeze candidate definitions on development data; compare to S-0005 through S-0008 on unseen families; require held-out gain and report all candidates. |
+| [Q-0004](../questions/Q-0004.md) | How much future forecast skill is lost to each observational operator? | open | actionable · data | Matched synthetic observations at varying apertures, dust, PSF, noise, wavelength and selection on the same galaxies, independent mock generator holdout, common-support estimates. |
+| [Q-0005](../questions/Q-0005.md) | What is the smallest measured state sufficient for calibrated prediction? | open | actionable · data | Nested feature ablation and conditional noninferiority on untouched lineage/volume/family holdouts; quantify worst supported subgroup. |
+| [Q-0006](../questions/Q-0006.md) | Can stochastic branches, merger identity and unresolved events be bounded? | open | actionable · data | Use merger trees and matched shadow runs where available; no matching on future labels; distinguish numerical scatter from physical uncertainty. |
+| [Q-0007](../questions/Q-0007.md) | When can chemical clocks improve the forecast independently of selection? | open | actionable · data | Compare with conventional stellar-population ages, selection and aperture controls; test incremental out-of-sample skill; elemental lines are not isotope ratios. |
+| [Q-0008](../questions/Q-0008.md) | What can an external survey validate about the present-epoch predictive distribution? | open | actionable · data | Forward-selected independent catalogues with matched selection and errors; distinguish distributions from one-to-one descendants; display model dependence and abstentions. |

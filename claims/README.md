@@ -6,4 +6,10 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 
 | Id | Claim | Type | Status | Novelty | Against its source |
 | --- | --- | --- | --- | --- | --- |
-| | No claim is recorded yet. | | | | |
+| [C-0001](../claims/C-0001.md) | A specified cosmology defines the target time coordinate | assumption | assumed | known | not compared |
+| [C-0002](../claims/C-0002.md) | Simulation descendant labels are model-conditional surrogates | assumption | assumed | known | not compared |
+| [C-0003](../claims/C-0003.md) | Observation generation and future evolution must be distinct operators | assumption | assumed | known | not compared |
+| [C-0004](../claims/C-0004.md) | Observable-conditioned descendant forecasts retain target-dependent finite-range skill | conjecture | open | unknown | not compared |
+| [C-0005](../claims/C-0005.md) | Some dimensionless evolutionary descriptors may improve cross-model forecast transfer | conjecture | open | unknown | not compared |
+| [C-0006](../claims/C-0006.md) | Observational degradation can change the horizon of descendant forecast skill | conjecture | open | unknown | not compared |
+| [C-0007](../claims/C-0007.md) | A compact emission-time measurement set may preserve most forecast skill | conjecture | open | unknown | not compared |

@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 0: none |
-| Questions | 1 open or proposed, of 1 |
-| Decisions | 1 in force, 0 superseded |
-| Iterations | 0: none |
-| Sources | 0: none |
-| Open tasks | 1, of which 1 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 0 neutral |
+| Claims | 7: 3 assumed, 4 open |
+| Questions | 7 open or proposed, of 8 |
+| Decisions | 2 in force, 0 superseded |
+| Iterations | 1: 1 planned |
+| Sources | 11: 11 abstract |
+| Open tasks | 4, of which 2 are blocked or need outside input |
+| Changes, by the way each cut | 0 against, 0 for, 1 neutral |
 
 ## What has been overturned
 
@@ -22,21 +22,34 @@ Nothing yet.
 
 ## What stands
 
-Nothing yet.
+- [C-0001](../claims/C-0001.md) · assumption, assumed · Use an explicit FLRW cosmology to map cosmological redshift to emission time and to define a target constant cosmic-time slice. Peculiar velocities, gravitational shifts and cosmology uncertainty are separate nuisance terms. This is a modelling convention, no…
+- [C-0002](../claims/C-0002.md) · assumption, assumed · A versioned merger tree and explicit descendant/merger/disruption rule provide conditional training and retrospective test labels, not measurements of the same distant galaxy today.
+- [C-0003](../claims/C-0003.md) · assumption, assumed · At emission the observation depends on the state, propagation, instrument and selection mechanism. Later evolution depends on physical state, environment and uncertain events. Conditional distributions, not exact inversion, are the target.
+- [C-0004](../claims/C-0004.md) · conjecture, open · For at least one prespecified bulk target and one adjacent pair of forecast horizons, adding emission-time measurements to a fitted baseline will improve a proper predictive score with calibrated uncertainty in held-out simulation volumes. Whether skill trans…
+- [C-0005](../claims/C-0005.md) · conjecture, open · A small emission-state descriptor using physically motivated dimensionless ratios can improve prediction of a later observable over standard mass-redshift, main-sequence and gas-regulator baselines in a blind simulation-family holdout.
+- [C-0006](../claims/C-0006.md) · conjecture, open · The loss in proper predictive score between nested emission-time observation regimes depends on the target and time horizon; at least one realistic spectral or spatial measurement may materially change the finite-range forecast horizon.
+- [C-0007](../claims/C-0007.md) · conjecture, open · A preregistered subset of emission-time observable features may be noninferior to a full realistic-data feature set for selected targets and horizons, subject to equal prediction coverage and measurement cost.
 
 ## Open questions
 
 | Id | Question | Status | Needs or iteration | What would close it |
 | --- | --- | --- | --- | --- |
-| [Q-0001](../questions/Q-0001.md) | What is the hypothesis, stated so that an observation could refute it? | proposed | blocked · author | A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by nami… |
+| [Q-0002](../questions/Q-0002.md) | How far can emission-time galaxy measurements forecast descendant bulk properties? | open | active · I-0001 | I-0001 protocol: dataset eligibility, lineage-safe splits, blind holdout, strong baseline and horizon-specific score curves. Distinguish within-model skill from cross-family transfer. |
+| [Q-0003](../questions/Q-0003.md) | Which observable or physical dimensionless descriptors transfer between simulation families? | open | actionable · data | Freeze candidate definitions on development data; compare to S-0005 through S-0008 on unseen families; require held-out gain and report all candidates. |
+| [Q-0004](../questions/Q-0004.md) | How much future forecast skill is lost to each observational operator? | open | actionable · data | Matched synthetic observations at varying apertures, dust, PSF, noise, wavelength and selection on the same galaxies, independent mock generator holdout, common-support estimates. |
+| [Q-0005](../questions/Q-0005.md) | What is the smallest measured state sufficient for calibrated prediction? | open | actionable · data | Nested feature ablation and conditional noninferiority on untouched lineage/volume/family holdouts; quantify worst supported subgroup. |
+| [Q-0006](../questions/Q-0006.md) | Can stochastic branches, merger identity and unresolved events be bounded? | open | actionable · data | Use merger trees and matched shadow runs where available; no matching on future labels; distinguish numerical scatter from physical uncertainty. |
+| [Q-0007](../questions/Q-0007.md) | When can chemical clocks improve the forecast independently of selection? | open | actionable · data | Compare with conventional stellar-population ages, selection and aperture controls; test incremental out-of-sample skill; elemental lines are not isotope ratios. |
+| [Q-0008](../questions/Q-0008.md) | What can an external survey validate about the present-epoch predictive distribution? | open | actionable · data | Forward-selected independent catalogues with matched selection and errors; distinguish distributions from one-to-one descendants; display model dependence and abstentions. |
 
 ## Iterations under way
 
-None.
+- [I-0001](../iterations/I-0001.md) · planned · Forecast-information horizon pilot · on Q-0002
 
 ## Blocked tasks and tasks needing outside input
 
-- [T-0001](../tasks/T-0001.md) · decide · needs author · Write the first formulation of the hypothesis and choose the question of the first iteration
+- [T-0004](../tasks/T-0004.md) · work · needs access · Prepare independent blind validation and record availability
+- [T-0005](../tasks/T-0005.md) · decide · needs author · Review the draft formulation, thresholds and release boundary
 
 ## Latest released changes
 
