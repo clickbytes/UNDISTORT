@@ -4,22 +4,21 @@ Updated as the work goes. Last update: 2026-12-28, about 22:30, while runs were 
 
 ## Where the study stands
 
-Numbers below are preliminary until `analysis/results/TABLES.md` and the I-0001 Result section are written. All use development data (CAMELS CV); no confirmatory set was opened.
+Source z = 2 (catalogue file 044), target descendant stellar mass. Full tables: [TABLES.md](../analysis/results/TABLES.md); figures in `analysis/results/figures/`. All on development data (CAMELS CV); no confirmatory set was opened.
 
-- **TNG, source z = 2, 1 and 2 Gyr.** Adding emission-time properties to mass and epoch lowers CRPS by about 25 and 24 per cent (registered contrast). A second implementation by the same model family agrees within 0.2 points (`analysis/results/verify_primary.json`).
-- **Part of that gain is a simulator label.** Against mass plus the `central` flag the gain is about 15 and 9 per cent; the forest without `central` beats mass and epoch by about 21 and 16 per cent (`analysis/results/main_widegrid.json`). This addition was made after a partial look.
-- **Zero-fit transfer from TNG mostly fails or degrades** (first cells, 0.5 to 2 Gyr): ASTRID loses to mass alone at 0.5 and 1 Gyr with 55 to 61 per cent coverage of nominal 90 per cent intervals; SIMBA gains about 17 per cent at 1 and 2 Gyr, none at 0.5 Gyr, with coverage near 81 per cent.
-- **Two different shifts** (`analysis/results/shift.json`): SIMBA inputs differ from TNG (gas metallicity lower by 0.7 dex, sizes by 0.27 dex); ASTRID inputs are close but mass growth over 2 Gyr is slower (median 0.35 against 0.49 dex).
+- **TNG, held-out volumes.** Extra emission-time properties lower CRPS against the best mass-and-epoch model by 26 per cent at 0.5 Gyr falling to 14 per cent at z = 0, with 90 per cent intervals covering 90 to 92 per cent. The horizon is right-censored: it passes at every supported lead. A second same-model implementation agrees at 1 and 2 Gyr within 0.2 points.
+- **Without the simulator's `central` flag** the gain over mass and epoch is 24.5, 21, 16, 10, 8 and 8 per cent (added after a partial look). Against mass plus `central` it is below 5 per cent from 5 Gyr on.
+- **Zero-fit transfer fails in part.** SIMBA: fails the pass rule at 0.5 to 2 Gyr, passes at 5 Gyr, 8 Gyr and z = 0. ASTRID: fails at every lead, with 55 to 81 per cent coverage of nominal 90 per cent intervals.
+- **Method.** The forest beats the best other model on the same properties by 5 per cent or more only at 1 Gyr (5.8 per cent).
 
 ## Running or queued
 
-| Job | Output | Command |
-|---|---|---|
-| Transfer, source file 044 | `analysis/results/main.json` | `python analysis/pilot.py main --sources 44` |
-| Within-suite training, SIMBA and ASTRID | `within_primary.json` | `python analysis/within_primary.py` |
-| Observation regimes 2 Gyr, feature groups, fate | `regimes.json`, `minimal.json`, `fate.json` | `python analysis/pilot.py regimes --horizons 2`, `minimal`, `fate` |
+| Job | Output |
+|---|---|
+| Within-suite training, SIMBA and ASTRID (`python analysis/within_primary.py`) | `within_primary.json` |
+| Observation regimes at 2 Gyr, feature groups, fate (`python analysis/pilot.py regimes --horizons 2`, `minimal`, `fate`) | `regimes.json`, `minimal.json`, `fate.json` |
 
-Dropped for time: transfer for source file 060, SFR target, source files 032 and 072, regimes at other horizons.
+Dropped for time: source files 060, 032 and 072 with transfer, SFR target, regimes at other horizons.
 
 ## Reproduce
 
