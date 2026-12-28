@@ -19,3 +19,7 @@ One table row per calculation, with these columns: the claim, the script, its in
 ## Simulations
 
 A simulation lives in `simulations/<model>/` with a README that states the question it answers, its parameters, the command and the check. Report what the model shows and how sensitive that is to its parameters separately from empirical support: a simulation changes the status of no observation.
+
+## Forecast scoring controls
+
+Run `python analysis/horizon.py --smoke` and `python -m unittest tests.test_horizon` from the repository root. The fixture checks empirical CRPS against hand-built examples, verifies common evaluation support and rejects overlapping lineage identifiers. Group construction from real merger trees, model fitting, interval calibration and inference remain open in T-0003. This fixture supplies no galaxy evidence.

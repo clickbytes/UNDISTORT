@@ -1,58 +1,36 @@
 # UNDISTORT
 
-[Research roadmap](docs/ROADMAP-RESEARCH.md) · [Benchmark](docs/BENCHMARK.md) · [Prior-art gate](docs/PRIOR-ART.md) · [ASAP dependency](docs/ASAP-INTEGRATION.md)
+**How far ahead can we predict a galaxy’s evolution from the light we receive today?**
 
-## Ask your assistant
+A distant galaxy may have merged, stopped forming stars or continued growing since the light left it. We want to estimate which outcomes the observation can distinguish, how long that information remains useful and when the model should abstain.
 
-- “Continue from the last handoff. Tell me what changed and which decision needs me.”
-- “Challenge the strongest conclusion. Show me the original passage and what remains uncertain.”
-- “Prepare HTML and Word editions for review. Keep them local.”
+[Start the investigation](docs/START-HERE.md) · [First experiment](iterations/I-0001.md) · [Scientific roadmap](docs/ROADMAP-RESEARCH.md) · [Evidence and gaps](docs/PRIOR-ART.md)
 
-Start with the [paper](build/paper.md) or [brief](build/BRIEF.md). Every research record has a stable ID. Git keeps the history. You can follow each conclusion back to its evidence and assumptions.
+## First experiment
 
-## Can my assistant improve ResearchGraph?
+Follow the same simulated galaxies through merger trees. Give a forecaster only the measurements available at emission. Compare its predicted distribution of later stellar mass with the recorded descendants and with a baseline that already knows mass and epoch.
 
-During setup, your assistant should ask the following question in your language.
+| Question | Measurement |
+| --- | --- |
+| [Forecast horizon](questions/Q-0002.md) | How long does extra information improve a calibrated forecast? |
+| [Observational loss](questions/Q-0004.md) | Which changes in aperture, noise or resolution reduce later forecast skill? |
+| [Shared evolution](questions/Q-0003.md) | Which physical relations still help in an unseen simulation family? |
+| [Minimum observations](questions/Q-0005.md) | Which inexpensive measurements preserve that skill? |
 
-> May I help improve the research format and tools in this project? I can leave them unchanged, suggest updates for your review, or apply and test updates locally.
+A present-epoch forecast represents possible descendants under a specified cosmology. Direct labels for the present state of a distant galaxy are unavailable. [Benchmark and controls](docs/BENCHMARK.md) · [ASAP evidence boundary](docs/ASAP-INTEGRATION.md)
 
-You can change your answer at any time. Without an answer, the assistant continues the research and leaves the tools alone. You can [update your fork](docs/upgrade.md) while keeping your manuscript, records and data.
+## Run locally
 
-Sharing improvements is a separate choice. If a change could help other projects, the assistant should ask before sending anything to the shared template. You can receive updates without sharing your research.
-
-<details>
-<summary>Commands and guides for agents and maintainers</summary>
-
-See the [framework backlog](docs/ROADMAP.md) for maintenance plans. See [agent commands](docs/AGENTS-CLI.md) for handoffs, budgets and safe delegation.
-
-## Build the paper and preview the site
-
-Install Pandoc for HTML and Word. The default export also prints PDF with Chrome, Chromium or Edge. Use the [publication guide](docs/PUBLICATION.md) to choose formats in [research.toml](research.toml), check citations, translate the paper and configure an optional GitHub Pages deployment.
+Use Git and the Python version specified in [pyproject.toml](pyproject.toml). The synthetic check needs no catalogue, GPU or submodule. Its output only tests the analysis code.
 
 ```sh
-python research.py export             # dist/exports/paper.html, paper.docx, PDF, Markdown and JSON
-python research.py publish --dry-run  # prepare the site and offline archives locally
-python research.py publish --verify
-python research.py serve              # local preview at http://127.0.0.1:8000/
+python init.py
+python research.py start
+python analysis/horizon.py --smoke
+python research.py context T-0002
 ```
 
-Open `dist/publication/site/index.html` to explore the evidence offline. Use `python research.py export all` for the additional exchange formats. Public Pages and Zenodo uploads are disabled by default.
-
-## Work through a question
-
-Read [how ResearchGraph works](docs/RESEARCHGRAPH.md) and [how to choose a reading strategy](docs/OPTIMIZATION.md).
-
-| Goal | Start here | What to check |
-| --- | --- | --- |
-| Resume | `python research.py start` | Check the branch, reversals, active work and blockers. Use `work` for the whole queue. |
-| Locate a passage | `python research.py find "words"` | Use `outline ID` to discover headings and `get ID#section` for the exact text. |
-| Assess an answer | `python research.py trace ID` | Follow the links with `context ID`. Use `review ID --details` for proofs, objections and source limits. |
-| Revisit a change | `python research.py changes` | Run `review ID --reverse` on a changed record. Check each dependency before changing its status. |
-| Record a result | `python research.py new claim "TITLE"` | Separate assumptions from results. Append evidence and retain refuted statements. Rebuild with `python build.py`. |
-
-Use IDs from your checkout. The [working guide](docs/WORKFLOW.md) follows a question from prediction to handoff. See [CLI and MCP](docs/CLI.md) for precise reads, [record rules](docs/RECORDS.md) for evidence and [iteration and release instructions](docs/ITERATIONS.md) for publication.
-
-</details>
+Begin with [the literature and data audit](tasks/T-0002.md). Inspect [the runbook](docs/START-HERE.md) before fitting a model. The first science run requires traceable catalogues, disjoint lineages and a recorded comparison protocol.
 
 ## What the project proposes
 

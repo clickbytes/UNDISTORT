@@ -2,6 +2,10 @@
 
 Use English for repository text. Preserve original sources with translations where needed. Reply in the user's language.
 
+## UNDISTORT entry point
+
+Read [the project runbook](docs/START-HERE.md) before selecting work. The initial science branch is version/0.1. The first main snapshot is a named, unreleased project bootstrap. Continue research on the active version branch. Never run fork initialization on this named repository. The author chose suggest-only maintenance for ResearchGraph. Keep study changes separate from framework proposals.
+
 ## Resume
 
 For sustained or resumed investigations use the [lab-research skill](.agents/skills/lab-research/SKILL.md).
