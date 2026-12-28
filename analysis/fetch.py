@@ -4,6 +4,11 @@ Only development sets are fetchable. The sets reserved for a confirmatory test
 (see docs/DATA-MANIFEST.md) are refused by name, so that no script can open them
 by accident. Files land in data/external/ (ignored by Git) and are registered in
 data/inputs.tsv. A file whose checksum differs from the register is an error.
+
+Only the columns the analysis reads (`camels.FIELDS`, under a quarter of the
+bytes) are kept, in `tree_columns.hdf5`. They are cut from a local full tree if
+one is present and otherwise read from the server with range requests; both
+routes write the same file.
 """
 import argparse
 import hashlib
@@ -67,6 +72,11 @@ def local_path(relative):
     return DATA / relative
 
 
+def columns_path(relative):
+    """Local column subset of one server tree file."""
+    return local_path(relative).with_name("tree_columns.hdf5")
+
+
 def remote_header(url):
     request = urllib.request.Request(url, headers=AGENT, method="HEAD")
     with urllib.request.urlopen(request, timeout=60) as response:
@@ -90,54 +100,86 @@ def chunk(url, start, end):
     return data
 
 
-def download(url, target):
-    """Fetch to a .part file in ranges, resuming after interruption."""
-    size, modified = remote_header(url)
-    partial = target.with_suffix(".part")
-    done = partial.stat().st_size if partial.exists() else 0
-    failures = 0
-    with open(partial, "ab") as out:
-        while done < size:
-            end = min(size, done + CHUNK_BYTES) - 1
-            try:
-                data = chunk(url, done, end)
-            except (OSError, RuntimeError) as error:
-                failures += 1
-                if failures > 40:
-                    raise RuntimeError(f"giving up on {url}: {error}") from error
-                time.sleep(min(30, 2 * failures))
+def read_range(url, start, end):
+    """Bytes start..end inclusive, in bounded chunks with retries."""
+    parts, done, failures = [], start, 0
+    while done <= end:
+        try:
+            data = chunk(url, done, min(end, done + CHUNK_BYTES - 1))
+        except (OSError, RuntimeError) as error:
+            if isinstance(error, urllib.error.HTTPError) and error.code == 404:
+                raise
+            failures += 1
+            if failures > 40:
+                raise RuntimeError(f"giving up on {url}: {error}") from error
+            time.sleep(min(30, 2 * failures))
+            continue
+        parts.append(data)
+        done += len(data)
+        failures = 0
+    return b"".join(parts)
+
+
+def remote_columns(url):
+    """The needed datasets of a remote HDF5 file with contiguous storage."""
+    import h5py
+    import numpy as np
+    from camels import FIELDS
+    from snapshots import RangeFile
+
+    layout = []
+    with h5py.File(RangeFile(url), "r") as f:
+        for name in FIELDS:
+            if name not in f:
                 continue
-            out.write(data)
-            out.flush()
-            done += len(data)
-            failures = 0
-    if partial.stat().st_size != size:
-        raise RuntimeError(f"wrong length after download: {url}")
+            data = f[name]
+            offset = data.id.get_offset()
+            if offset is None:
+                raise RuntimeError(f"column is not contiguous, fetch the full file: {name} in {url}")
+            layout.append((name, data.dtype, data.shape, offset, data.id.get_storage_size()))
+    for name, dtype, shape, offset, size in layout:
+        yield name, np.frombuffer(read_range(url, offset, offset + size - 1), dtype).reshape(shape)
+
+
+def local_columns(path):
+    import h5py
+    from camels import FIELDS
+
+    with h5py.File(path, "r") as f:
+        for name in FIELDS:
+            if name in f:
+                yield name, f[name][()]
+
+
+def write_columns(columns, target):
+    import h5py
+
+    partial = target.with_suffix(".part")
+    with h5py.File(partial, "w") as out:
+        for name, values in columns:
+            out.create_dataset(name, data=values, track_times=False)
     partial.replace(target)
-    return modified
 
 
 def fetch(relative):
-    """Download one file if absent, then verify it against the register."""
+    """Make one column file if absent, then verify it against the register."""
     guard(relative)
-    target = local_path(relative)
+    url, full, target = SERVER + relative, local_path(relative), columns_path(relative)
     name = target.relative_to(ROOT).as_posix()
     with _lock:
         known = read_register().get(name)
-    modified = None
     if not target.exists():
         target.parent.mkdir(parents=True, exist_ok=True)
-        modified = download(SERVER + relative, target)
+        write_columns(local_columns(full) if full.exists() else remote_columns(url), target)
     checksum, size = digest(target), target.stat().st_size
     if known:
         if (size, checksum) != known[2:]:
             raise RuntimeError(f"input differs from the register: {name}")
         return name, "verified"
-    if modified is None:
-        modified = remote_header(SERVER + relative)[1]
+    modified = remote_header(url)[1]
     with _lock:
         rows = read_register()
-        rows[name] = (SERVER + relative, f"upstream {modified}", size, checksum)
+        rows[name] = (url, f"columns of upstream {modified}", size, checksum)
         write_register(rows)
     return name, "registered"
 

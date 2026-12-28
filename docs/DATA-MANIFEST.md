@@ -13,7 +13,7 @@ Facts below were established on 2026-12-28 from the public CAMELS documentation,
 |---|---|
 | Suites | IllustrisTNG (training, testing), SIMBA and Astrid (zero-fit transfer) |
 | Set | CV: cosmic variance, fiducial physics, L25n256 (25 Mpc/h box, 256^3 dark matter and 256^3 gas elements) |
-| Files | `SubLink_gal/<suite>/CV/CV_i/tree_extended.hdf5` (baryon-linked trees with catalogue fields) |
+| Files | `SubLink_gal/<suite>/CV/CV_i/tree_extended.hdf5` (baryon-linked trees with catalogue fields); locally `tree_columns.hdf5`, the columns the analysis reads, copied unchanged |
 | Volumes | TNG 27, Astrid 27, SIMBA 22 (CV_4, 6, 10, 18, 23 are not published) |
 | Cosmology | h=0.6711, Omega_m=0.3, Omega_Lambda=0.7, sigma_8=0.8 |
 | Initial gas element mass | 1.27e7 Msun/h, about 1.9e7 Msun (reader) |
@@ -23,6 +23,8 @@ Facts below were established on 2026-12-28 from the public CAMELS documentation,
 | Fields | listed in `FIELDS` in [camels.py](../analysis/camels.py) |
 
 Known defects: CAMELS states that SIMBA `SubhaloStellarPhotometrics` and `WindMass` are meaningless. A CAMELS notice of July 2025 reports a fixed FOF/Subfind bug in SIMBA CV and 1P; the SIMBA tree files used here are dated 2023-05 (reader), and whether they carry the old catalogue is unknown.
+
+The full TNG CV_0 tree (`sha256 a9023ce3...6f71`, also registered) is the file ASAP pinned. Column files cut from it locally and read remotely are byte-identical, which checks the range-read route on that one volume.
 
 ## Independence audit
 

@@ -28,7 +28,7 @@ Science code needs the pinned environment (`uv sync --locked`); the framework ga
 # 1. synthetic controls from a clean clone (no downloads)
 uv run --locked python analysis/pilot.py synthetic
 uv run --locked python -m unittest tests.test_descendants tests.test_forecast tests.test_horizon
-# 2. acquire development trees (public CAMELS server, about 28 GB, checksums in data/inputs.tsv)
+# 2. acquire development trees (public CAMELS server; only the needed columns, about 6 GB; checksums in data/inputs.tsv)
 python analysis/fetch.py --suite IllustrisTNG
 python analysis/fetch.py --suite SIMBA
 python analysis/fetch.py --suite Astrid

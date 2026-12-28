@@ -44,7 +44,7 @@ def load(suite, boxes=range(ev.BOXES), sources=SOURCES):
     for box in boxes:
         if box in PROTOCOL["unpublished_volumes"].get(suite, []):
             continue
-        path = fetch.local_path(fetch.tree_path(PROTOCOL["tree"], suite, box))
+        path = fetch.columns_path(fetch.tree_path(PROTOCOL["tree"], suite, box))
         name = path.relative_to(fetch.ROOT).as_posix()
         if name not in register or not path.exists() or fetch.digest(path) != register[name][3]:
             raise RuntimeError(f"missing or changed input: {name}")
@@ -399,18 +399,21 @@ def main(argv=None):
     parser.add_argument("stage", choices=["synthetic", "support", *stages])
     parser.add_argument("--jobs", type=int, default=8)
     parser.add_argument("--raw", default=str(fetch.ROOT / "data" / "external" / "derived"))
+    parser.add_argument("--suites", help="comma-separated subset including the training suite; for partial data")
     args = parser.parse_args(argv)
     if args.stage == "synthetic":
         return synthetic_run(args)
     started = time.time()
     suites = ["IllustrisTNG"] if args.stage in ("regimes", "minimal") else ["IllustrisTNG", "SIMBA", "Astrid"]
+    if args.suites:
+        suites = [s for s in suites if s in args.suites.split(",")]
     samples = {suite: load(suite) for suite in suites}
     if args.stage == "support":
         table = {suite: {str(s): {str(h): support(samples[suite], s, h) for h in samples[suite][0][s]["horizons"]}
                          for s in SOURCES} for suite in suites}
         save("support", {"cells": table}, started)
         return 0
-    save(args.stage, stages[args.stage](args, samples), started, args.raw)
+    save(args.stage, {"suites": suites, **stages[args.stage](args, samples)}, started, args.raw)
     return 0
 
 
