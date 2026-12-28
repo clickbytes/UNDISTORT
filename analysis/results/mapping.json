@@ -1,0 +1,56 @@
+{
+ "IllustrisTNG": [
+  {
+   "file": 44,
+   "tree_snapnum": 10,
+   "tree_rows": 4471,
+   "catalogue_subhalos": 21544,
+   "mass_matches": 4471,
+   "passed": true
+  },
+  {
+   "file": 60,
+   "tree_snapnum": 18,
+   "tree_rows": 3500,
+   "catalogue_subhalos": 19987,
+   "mass_matches": 3500,
+   "passed": true
+  }
+ ],
+ "SIMBA": [
+  {
+   "file": 44,
+   "tree_snapnum": 10,
+   "tree_rows": 5484,
+   "catalogue_subhalos": 20464,
+   "mass_matches": 5484,
+   "passed": true
+  },
+  {
+   "file": 60,
+   "tree_snapnum": 18,
+   "tree_rows": 4358,
+   "catalogue_subhalos": 19154,
+   "mass_matches": 4358,
+   "passed": true
+  }
+ ],
+ "Astrid": [
+  {
+   "file": 44,
+   "tree_snapnum": 44,
+   "tree_rows": 10963,
+   "catalogue_subhalos": 24263,
+   "mass_matches": 10963,
+   "passed": true
+  },
+  {
+   "file": 60,
+   "tree_snapnum": 60,
+   "tree_rows": 8854,
+   "catalogue_subhalos": 22053,
+   "mass_matches": 8854,
+   "passed": true
+  }
+ ]
+}
