@@ -2,6 +2,33 @@
 
 Last update: 2026-12-28, after the last run of the session.
 
+## Handoff
+
+Written 2026-12-28 at the end of the pilot session. Branch `version/0.1`; `main` untouched, no tags, nothing running.
+
+**Conclusion.** Inside IllustrisTNG, emission-time properties forecast descendant stellar mass from z = 2 better than mass and epoch do. The forecast fitted there does not carry over reliably to SIMBA or ASTRID. Development data only; no independent review.
+
+| Verdict | Finding |
+|---|---|
+| Candidate for a confirmatory test | a TNG-fitted forecast fails on other suites although each is predictable from itself (C-0008) |
+| Replication | extra properties add information inside TNG (C-0004) |
+| Not supported | the forest as a better method; a general transfer advantage of dimensionless ratios; a merger forecast that transfers beyond `central` |
+| Not established | a forecast horizon in Gyr; anything about real galaxies |
+
+**Confirmatory data: untouched.** No L50 trees, LH or SB outcomes were opened. A delegated reader did read z = 0 halo positions of L50 CV_0 to 2 (T-0006).
+
+**Records.** I-0001 is in phase `review`: it needs a reviewer who is not the model that ran it (`python research.py iterate I-0001 review "REVIEWER" "SUMMARY"`), then the author's decision to close. C-0004 and C-0008 computed; C-0005 to C-0007 open with evidence. Read [the assessment](DISCOVERY-ASSESSMENT.md), then [the tables](../analysis/results/TABLES.md).
+
+**Start here.** Q-0009: fix a split, then recalibrate the TNG-fitted forecast with 1, 3 and 9 target-suite volumes. It uses data already downloaded. Then T-0009, the open audit items.
+
+**State of checks.** `python build.py --check` passed before each commit. The full `python build.py --test` last passed at `6a595ff` (275 tests, 19 skipped); a later run was interrupted by the author and not repeated, although analysis code changed in between. The 26 science tests and synthetic controls passed from a clean clone at `4e5f480`. The IllustrisTNG cells of the support table reproduce.
+
+**Cautions.**
+- `central` is a simulator label. Quote gains with and without it.
+- SIMBA has 22 volumes, and its and ASTRID's colours and wind mass are placeholders.
+- Do not edit the files covered by the code hash while a run is writing results.
+- Downloads (about 6 GB) and per-object scores are kept outside Git; `analysis/fetch.py` and `--raw` regenerate them.
+
 ## Where the study stands
 
 Source z = 2 (catalogue file 044), target descendant stellar mass. Full tables: [TABLES.md](../analysis/results/TABLES.md); figures in `analysis/results/figures/`. All on development data (CAMELS CV); no confirmatory set was opened.
