@@ -20,7 +20,7 @@ LABELS = {"information": "Extra emission-time properties (vs best mass + epoch m
 
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": GRID, "axes.labelcolor": INK, "text.color": INK,
                      "xtick.color": MUTED, "ytick.color": MUTED, "axes.spines.top": False,
-                     "axes.spines.right": False, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.8,
+                     "axes.spines.right": False, "axes.grid": True, "axes.axisbelow": True, "grid.color": GRID, "grid.linewidth": 0.8,
                      "lines.linewidth": 2, "lines.markersize": 6, "savefig.dpi": 160, "figure.dpi": 100})
 
 

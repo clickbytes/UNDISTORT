@@ -1,0 +1,47 @@
+# Discovery assessment
+
+State on 2026-12-28. Development data only (CAMELS CV, source z = 2, descendant stellar mass). Written by the same model family that ran the analysis, so it is not an independent review. Numbers: [TABLES.md](../analysis/results/TABLES.md).
+
+**Bottom line: no credible discovery candidate yet.** There is one replication with a sharper measurement, one limitation worth a follow-up, and two ideas the pilot did not support.
+
+## Scores
+
+0 to 4, not averaged. ND: not determined.
+
+| Direction | Originality | Scientific value | Evidence | Robustness | Feasibility | Level |
+|---|---|---|---|---|---|---|
+| A. Extra emission-time properties forecast descendant mass better than mass and epoch (C-0004, Q-0002) | 1: [precedents](PRIOR-ART.md) measured this | 1: confirms and calibrates a known effect | 2: reproducible, one family | 2: survives controls and wider grids; shrinks without `central`; fails in part on transfer | 4 | replication |
+| B. A forecast calibrated in one simulation family is overconfident in another | 2: not found for descendant lead-time curves | 2: a measurable method limitation | 2 | ND until the within-suite run | 4 | simulation-dependent candidate |
+| C. Dimensionless descriptors make the forecast transfer (C-0005, Q-0003) | 2 | 2 | 2 | 0: the sign flips with lead time | 4 | exploratory, not supported |
+| D. A finite forecast horizon in Gyr | 1: construction borrowed from weather forecasting | 1 | 1: right-censored in TNG | 1: depends on which baseline is used | 3 | not established |
+| E. The forest is a better method than neighbours or ridge on the same inputs | 0 | 0 | 2 | 0: at least 5 per cent only at 1 Gyr | 4 | not supported |
+
+## Card A: information in extra properties
+
+- **Claim.** In CAMELS IllustrisTNG volumes not used for fitting, ten emission-time properties give a lower CRPS for log10 descendant stellar mass than the best mass-and-epoch model, at every lead from 0.5 Gyr to z = 0.
+- **Effect.** 25.3 per cent [23.7, 26.7] at 1 Gyr and 23.7 [22.2, 25.1] at 2 Gyr; 14.2 [13.0, 15.4] at z = 0. 90 per cent intervals cover 90 to 92 per cent. About 7,600 galaxies in 4,370 lineages, 27 volumes.
+- **Rival explanation.** The gain is halo bookkeeping. `central` marks satellites, which merge far more often, and the baseline lacks it. Against mass plus `central` the gain is 15.4 per cent at 1 Gyr, 9.5 at 2 Gyr and 3.1 at z = 0. Without `central` the forest still beats mass and epoch by 21.2, 16.1 and 7.7 per cent.
+- **Refutation attempts.** Shuffled extra properties give under 1 per cent. Wider baseline grids change nothing material. A second implementation agrees within 0.2 points.
+- **Closest work.** Torrey et al. 2015, section 5.2 (S-0014): about 20 per cent less scatter from extra properties. Gao et al. 2025 (S-0015): environment reduces scatter.
+- **Difference.** Per-galaxy predictive distributions, proper score, calibration and a lead-time curve. That is a measurement refinement.
+- **Biggest weakness.** One code, one resolution, noiseless catalogue values, phases already seen in ASAP.
+- **Validity.** M* at least 1e9 Msun at z = 2, the CAMELS volume and resolution.
+
+## Card B: transfer between simulation families
+
+- **Claim.** A quantile forest fitted on TNG and applied without adaptation to SIMBA or ASTRID is overconfident and at some leads worse than a mass-only forecast from the same training set.
+- **Effect.** ASTRID: gain against mass and epoch -9.8 per cent at 0.5 Gyr and -1.9 at 1 Gyr, 90 per cent intervals covering 55 to 81 per cent; the mass-only forecast covers 87 to 91 per cent. SIMBA: -1.3, 16.9 and 17.0 per cent at 0.5, 1, 2 Gyr with coverage 93, 81 and 81.
+- **Rival explanations.** Different feature definitions or subgrid scales (SIMBA gas metallicity is 0.7 dex lower at fixed mass); a different growth law (ASTRID median mass gain over 2 Gyr is 0.35 dex against 0.49). Both are descriptive medians.
+- **Not yet separated.** Whether SIMBA and ASTRID contain the information when trained on themselves: within-suite run in progress.
+- **Closest work.** Cross-suite domain shift is reported for field-level cosmology and halo-mass inference (see PRIOR-ART); no descendant forecast transfer was found in these searches.
+- **Biggest weakness.** Shared phases, one resolution, one source epoch; adaptation was not tried.
+- **Cheapest next test.** Recalibrate with a few target-suite volumes on a fresh split.
+
+## Negative results with their ranges
+
+- **Dimensionless ratios.** Inside TNG they lose 9 to 14 per cent against the raw common features. On transfer they help at 0.5 Gyr (17 per cent SIMBA, 8 per cent ASTRID against raw) and hurt at 1 to 8 Gyr for both. This excludes a transfer advantage of this particular set at 2 to 8 Gyr, not every descriptor.
+- **Horizon.** No first failure appears up to z = 0 in TNG under the registered rule, so no horizon in Gyr is claimed.
+
+## Variants tried
+
+Per cell: 6 mass-and-epoch or growth models, 3 same-input comparators, 5 forest variants and, added after the audit, 3 more. 6 leads, 3 suites. Added after seeing preliminary TNG numbers: the mass-plus-`central` baseline, the forest without `central`, a common-feature shuffle, wider grids, within-suite training and the shift table. None of these changes a registered contrast. No multiplicity correction: treat every number outside the registered contrasts as exploratory.
