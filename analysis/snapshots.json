@@ -1,0 +1,671 @@
+{
+ "source": "https://users.flatironinstitute.org/~camels/FOF_Subfind/{}/L25n256/CV/CV_0/",
+ "suites": {
+  "IllustrisTNG": {
+   "cosmology": {
+    "HubbleParam": 0.6711,
+    "Omega0": 0.3,
+    "OmegaLambda": 0.7,
+    "BoxSize": 25000.0
+   },
+   "snapshots": [
+    {
+     "file": 14,
+     "redshift": 5.994167
+    },
+    {
+     "file": 18,
+     "redshift": 4.995933
+    },
+    {
+     "file": 24,
+     "redshift": 3.996095
+    },
+    {
+     "file": 28,
+     "redshift": 3.496184
+    },
+    {
+     "file": 32,
+     "redshift": 2.998646
+    },
+    {
+     "file": 34,
+     "redshift": 2.809082
+    },
+    {
+     "file": 36,
+     "redshift": 2.632805
+    },
+    {
+     "file": 38,
+     "redshift": 2.464686
+    },
+    {
+     "file": 40,
+     "redshift": 2.300435
+    },
+    {
+     "file": 42,
+     "redshift": 2.147697
+    },
+    {
+     "file": 44,
+     "redshift": 2.002028
+    },
+    {
+     "file": 46,
+     "redshift": 1.859711
+    },
+    {
+     "file": 48,
+     "redshift": 1.727369
+    },
+    {
+     "file": 50,
+     "redshift": 1.601151
+    },
+    {
+     "file": 52,
+     "redshift": 1.477838
+    },
+    {
+     "file": 54,
+     "redshift": 1.363169
+    },
+    {
+     "file": 56,
+     "redshift": 1.253806
+    },
+    {
+     "file": 58,
+     "redshift": 1.146959
+    },
+    {
+     "file": 60,
+     "redshift": 1.047602
+    },
+    {
+     "file": 62,
+     "redshift": 0.951687
+    },
+    {
+     "file": 64,
+     "redshift": 0.861367
+    },
+    {
+     "file": 66,
+     "redshift": 0.774175
+    },
+    {
+     "file": 68,
+     "redshift": 0.691068
+    },
+    {
+     "file": 70,
+     "redshift": 0.612809
+    },
+    {
+     "file": 72,
+     "redshift": 0.53726
+    },
+    {
+     "file": 74,
+     "redshift": 0.465251
+    },
+    {
+     "file": 76,
+     "redshift": 0.396614
+    },
+    {
+     "file": 78,
+     "redshift": 0.331982
+    },
+    {
+     "file": 80,
+     "redshift": 0.269588
+    },
+    {
+     "file": 82,
+     "redshift": 0.210117
+    },
+    {
+     "file": 84,
+     "redshift": 0.154115
+    },
+    {
+     "file": 86,
+     "redshift": 0.100053
+    },
+    {
+     "file": 88,
+     "redshift": 0.048524
+    },
+    {
+     "file": 90,
+     "redshift": 0.0
+    }
+   ]
+  },
+  "SIMBA": {
+   "cosmology": {
+    "HubbleParam": 0.6711,
+    "Omega0": 0.3,
+    "OmegaLambda": 0.7,
+    "BoxSize": 25000.0
+   },
+   "snapshots": [
+    {
+     "file": 14,
+     "redshift": 6.0
+    },
+    {
+     "file": 18,
+     "redshift": 5.0
+    },
+    {
+     "file": 24,
+     "redshift": 4.0
+    },
+    {
+     "file": 28,
+     "redshift": 3.5
+    },
+    {
+     "file": 32,
+     "redshift": 3.0
+    },
+    {
+     "file": 34,
+     "redshift": 2.813285
+    },
+    {
+     "file": 36,
+     "redshift": 2.635286
+    },
+    {
+     "file": 38,
+     "redshift": 2.465596
+    },
+    {
+     "file": 40,
+     "redshift": 2.303827
+    },
+    {
+     "file": 42,
+     "redshift": 2.149608
+    },
+    {
+     "file": 44,
+     "redshift": 2.002589
+    },
+    {
+     "file": 46,
+     "redshift": 1.862432
+    },
+    {
+     "file": 48,
+     "redshift": 1.728817
+    },
+    {
+     "file": 50,
+     "redshift": 1.60144
+    },
+    {
+     "file": 52,
+     "redshift": 1.480008
+    },
+    {
+     "file": 54,
+     "redshift": 1.364245
+    },
+    {
+     "file": 56,
+     "redshift": 1.253885
+    },
+    {
+     "file": 58,
+     "redshift": 1.148676
+    },
+    {
+     "file": 60,
+     "redshift": 1.048379
+    },
+    {
+     "file": 62,
+     "redshift": 0.952764
+    },
+    {
+     "file": 64,
+     "redshift": 0.861611
+    },
+    {
+     "file": 66,
+     "redshift": 0.774714
+    },
+    {
+     "file": 68,
+     "redshift": 0.691872
+    },
+    {
+     "file": 70,
+     "redshift": 0.612898
+    },
+    {
+     "file": 72,
+     "redshift": 0.53761
+    },
+    {
+     "file": 74,
+     "redshift": 0.465836
+    },
+    {
+     "file": 76,
+     "redshift": 0.397413
+    },
+    {
+     "file": 78,
+     "redshift": 0.332184
+    },
+    {
+     "file": 80,
+     "redshift": 0.269999
+    },
+    {
+     "file": 82,
+     "redshift": 0.210717
+    },
+    {
+     "file": 84,
+     "redshift": 0.154203
+    },
+    {
+     "file": 86,
+     "redshift": 0.100326
+    },
+    {
+     "file": 88,
+     "redshift": 0.048964
+    },
+    {
+     "file": 90,
+     "redshift": 0.0
+    }
+   ]
+  },
+  "Astrid": {
+   "cosmology": {
+    "HubbleParam": 0.6711,
+    "Omega0": 0.3,
+    "OmegaLambda": 0.7,
+    "BoxSize": 25000.0
+   },
+   "snapshots": [
+    {
+     "file": 0,
+     "redshift": 14.989173
+    },
+    {
+     "file": 1,
+     "redshift": 13.338248
+    },
+    {
+     "file": 2,
+     "redshift": 11.980213
+    },
+    {
+     "file": 3,
+     "redshift": 11.204785
+    },
+    {
+     "file": 4,
+     "redshift": 10.475681
+    },
+    {
+     "file": 5,
+     "redshift": 9.688361
+    },
+    {
+     "file": 6,
+     "redshift": 9.00234
+    },
+    {
+     "file": 7,
+     "redshift": 8.494357
+    },
+    {
+     "file": 8,
+     "redshift": 8.012173
+    },
+    {
+     "file": 9,
+     "redshift": 7.595107
+    },
+    {
+     "file": 10,
+     "redshift": 7.236276
+    },
+    {
+     "file": 11,
+     "redshift": 6.892426
+    },
+    {
+     "file": 12,
+     "redshift": 6.56293
+    },
+    {
+     "file": 13,
+     "redshift": 6.281612
+    },
+    {
+     "file": 14,
+     "redshift": 6.010757
+    },
+    {
+     "file": 15,
+     "redshift": 5.749978
+    },
+    {
+     "file": 16,
+     "redshift": 5.498899
+    },
+    {
+     "file": 17,
+     "redshift": 5.227581
+    },
+    {
+     "file": 18,
+     "redshift": 4.995934
+    },
+    {
+     "file": 19,
+     "redshift": 4.800321
+    },
+    {
+     "file": 20,
+     "redshift": 4.611091
+    },
+    {
+     "file": 21,
+     "redshift": 4.453814
+    },
+    {
+     "file": 22,
+     "redshift": 4.300947
+    },
+    {
+     "file": 23,
+     "redshift": 4.152363
+    },
+    {
+     "file": 24,
+     "redshift": 4.007945
+    },
+    {
+     "file": 25,
+     "redshift": 3.867575
+    },
+    {
+     "file": 26,
+     "redshift": 3.731139
+    },
+    {
+     "file": 27,
+     "redshift": 3.620368
+    },
+    {
+     "file": 28,
+     "redshift": 3.490861
+    },
+    {
+     "file": 29,
+     "redshift": 3.364985
+    },
+    {
+     "file": 30,
+     "redshift": 3.242636
+    },
+    {
+     "file": 31,
+     "redshift": 3.123717
+    },
+    {
+     "file": 32,
+     "redshift": 3.008131
+    },
+    {
+     "file": 33,
+     "redshift": 2.895785
+    },
+    {
+     "file": 34,
+     "redshift": 2.804573
+    },
+    {
+     "file": 35,
+     "redshift": 2.715496
+    },
+    {
+     "file": 36,
+     "redshift": 2.628504
+    },
+    {
+     "file": 37,
+     "redshift": 2.54355
+    },
+    {
+     "file": 38,
+     "redshift": 2.460584
+    },
+    {
+     "file": 39,
+     "redshift": 2.379561
+    },
+    {
+     "file": 40,
+     "redshift": 2.300435
+    },
+    {
+     "file": 41,
+     "redshift": 2.223162
+    },
+    {
+     "file": 42,
+     "redshift": 2.147697
+    },
+    {
+     "file": 43,
+     "redshift": 2.074
+    },
+    {
+     "file": 44,
+     "redshift": 2.002028
+    },
+    {
+     "file": 45,
+     "redshift": 1.931741
+    },
+    {
+     "file": 46,
+     "redshift": 1.8631
+    },
+    {
+     "file": 47,
+     "redshift": 1.796066
+    },
+    {
+     "file": 48,
+     "redshift": 1.730601
+    },
+    {
+     "file": 49,
+     "redshift": 1.66667
+    },
+    {
+     "file": 50,
+     "redshift": 1.604235
+    },
+    {
+     "file": 51,
+     "redshift": 1.543261
+    },
+    {
+     "file": 52,
+     "redshift": 1.483716
+    },
+    {
+     "file": 53,
+     "redshift": 1.425564
+    },
+    {
+     "file": 54,
+     "redshift": 1.368774
+    },
+    {
+     "file": 55,
+     "redshift": 1.302378
+    },
+    {
+     "file": 56,
+     "redshift": 1.259152
+    },
+    {
+     "file": 57,
+     "redshift": 1.195829
+    },
+    {
+     "file": 58,
+     "redshift": 1.144418
+    },
+    {
+     "file": 59,
+     "redshift": 1.09421
+    },
+    {
+     "file": 60,
+     "redshift": 1.045178
+    },
+    {
+     "file": 61,
+     "redshift": 0.997294
+    },
+    {
+     "file": 62,
+     "redshift": 0.950531
+    },
+    {
+     "file": 63,
+     "redshift": 0.904863
+    },
+    {
+     "file": 64,
+     "redshift": 0.860265
+    },
+    {
+     "file": 65,
+     "redshift": 0.81671
+    },
+    {
+     "file": 66,
+     "redshift": 0.774175
+    },
+    {
+     "file": 67,
+     "redshift": 0.732636
+    },
+    {
+     "file": 68,
+     "redshift": 0.69207
+    },
+    {
+     "file": 69,
+     "redshift": 0.652453
+    },
+    {
+     "file": 70,
+     "redshift": 0.613764
+    },
+    {
+     "file": 71,
+     "redshift": 0.575981
+    },
+    {
+     "file": 72,
+     "redshift": 0.539082
+    },
+    {
+     "file": 73,
+     "redshift": 0.503048
+    },
+    {
+     "file": 74,
+     "redshift": 0.467857
+    },
+    {
+     "file": 75,
+     "redshift": 0.433489
+    },
+    {
+     "file": 76,
+     "redshift": 0.399927
+    },
+    {
+     "file": 77,
+     "redshift": 0.36715
+    },
+    {
+     "file": 78,
+     "redshift": 0.335141
+    },
+    {
+     "file": 79,
+     "redshift": 0.297718
+    },
+    {
+     "file": 80,
+     "redshift": 0.267334
+    },
+    {
+     "file": 81,
+     "redshift": 0.237662
+    },
+    {
+     "file": 82,
+     "redshift": 0.208684
+    },
+    {
+     "file": 83,
+     "redshift": 0.180385
+    },
+    {
+     "file": 84,
+     "redshift": 0.152749
+    },
+    {
+     "file": 85,
+     "redshift": 0.125759
+    },
+    {
+     "file": 86,
+     "redshift": 0.099402
+    },
+    {
+     "file": 87,
+     "redshift": 0.073661
+    },
+    {
+     "file": 88,
+     "redshift": 0.048524
+    },
+    {
+     "file": 89,
+     "redshift": 0.023974
+    },
+    {
+     "file": 90,
+     "redshift": 0.0
+    }
+   ]
+  }
+ }
+}

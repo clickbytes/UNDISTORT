@@ -1,0 +1,36 @@
+{
+ "id": "UNDISTORT-I-0001-pilot-1",
+ "status": "development pilot; no confirmatory data",
+ "seed": 20261228,
+ "tree": "SubLink_gal",
+ "train_suite": "IllustrisTNG",
+ "transfer_suites": ["SIMBA", "Astrid"],
+ "mass_cut_msun": 1e9,
+ "primary_source_file": 44,
+ "secondary_source_files": [60, 32, 72],
+ "horizons_gyr": [0.5, 1, 2, 5, 8, "z0"],
+ "primary_horizons_gyr": [1, 2],
+ "target": "log10 descendant stellar mass of resolved (continuing or merged) descendants",
+ "bootstrap_replicates": 2000,
+ "gain_threshold": 0.05,
+ "coverage90_band": [0.85, 0.95],
+ "minimum_lineage_groups": 200,
+ "negative_control_limit": 0.02,
+ "contrasts": {
+  "information": ["QRF", "BEST_mass_epoch"],
+  "information_same_learner": ["QRF", "B1_forest"],
+  "method": ["QRF", "BEST_same_input"],
+  "i0001_literal": ["QRF", "BEST_all"]
+ },
+ "stages": {
+  "primary_and_horizon": "preregistered",
+  "transfer": "preregistered secondary",
+  "within_family_SIMBA_Astrid": "exploratory",
+  "regimes": "exploratory",
+  "fate": "preregistered secondary",
+  "sfr": "preregistered secondary",
+  "invariants": "exploratory",
+  "minimal_state": "exploratory",
+  "butterfly_floor": "exploratory"
+ }
+}
