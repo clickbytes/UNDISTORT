@@ -10,6 +10,7 @@ import hashlib
 import sys
 import threading
 import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -158,9 +159,19 @@ def main(argv=None):
     args = parser.parse_args(argv)
     names = [tree_path(args.tree, args.suite, b) for b in parse_boxes(args.boxes)]
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        for name, status in pool.map(fetch, names):
+        for name, status in pool.map(fetch_if_published, names):
             print(status, name, flush=True)
     return 0
+
+
+def fetch_if_published(relative):
+    """A file the server does not publish is reported, not treated as downloaded."""
+    try:
+        return fetch(relative)
+    except urllib.error.HTTPError as error:
+        if error.code != 404:
+            raise
+        return relative, "unavailable (404)"
 
 
 if __name__ == "__main__":
