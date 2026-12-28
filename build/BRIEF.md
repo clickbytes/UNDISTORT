@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 7: 3 assumed, 4 open |
 | Questions | 7 open or proposed, of 8 |
 | Decisions | 2 in force, 0 superseded |
-| Iterations | 1: 1 planned |
+| Iterations | 1: 1 running |
 | Sources | 11: 11 abstract |
 | Open tasks | 4, of which 2 are blocked or need outside input |
 | Changes, by the way each cut | 0 against, 0 for, 1 neutral |
@@ -44,7 +44,7 @@ Nothing yet.
 
 ## Iterations under way
 
-- [I-0001](../iterations/I-0001.md) · planned · Forecast-information horizon pilot · on Q-0002
+- [I-0001](../iterations/I-0001.md) · running · Forecast-information horizon pilot · on Q-0002
 
 ## Blocked tasks and tasks needing outside input
 

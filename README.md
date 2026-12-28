@@ -46,7 +46,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 ## What is happening now
 
 - No iteration has been closed yet.
-- Under way: [I-0001](iterations/I-0001.md) Forecast-information horizon pilot · planned · on the branch `version/0.1`
+- Under way: [I-0001](iterations/I-0001.md) Forecast-information horizon pilot · running · on the branch `version/0.1`
 - Recommended next: [Q-0003](questions/Q-0003.md) Which observable or physical dimensionless descriptors transfer between simulation families?
   - Needs: data
   - To be worked on the branch `version/0.2`
