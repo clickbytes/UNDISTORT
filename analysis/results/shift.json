@@ -1,0 +1,71 @@
+{
+ "stage": "shift",
+ "protocol": "UNDISTORT-I-0001-pilot-1",
+ "git_head": "3e0d7cf45bfe88ee4fcf16e656fcda686288f466",
+ "code_sha256": "7758464e99bd844f131b8e4eec3ac2a80a892f514d3dd6cf78ea8dc0b2db9dab",
+ "versions": {
+  "python": "3.12.10",
+  "numpy": "2.6.0",
+  "sklearn": "1.10.0"
+ },
+ "runtime_s": 13.2,
+ "source": 44,
+ "horizon_gyr": 2,
+ "log_mass_range": [
+  9.0,
+  9.5
+ ],
+ "suites": {
+  "IllustrisTNG": {
+   "objects": 3628,
+   "central_fraction": 0.716,
+   "median": {
+    "logSFR": 0.261,
+    "logZgas": -2.185,
+    "logZstar": -2.291,
+    "logR": 0.558,
+    "logSig": 1.907,
+    "logMgas": 9.639
+   },
+   "log_mass_change_quantiles_05_50_95": [
+    0.113,
+    0.487,
+    1.603
+   ]
+  },
+  "SIMBA": {
+   "objects": 3451,
+   "central_fraction": 0.694,
+   "median": {
+    "logSFR": 0.049,
+    "logZgas": -2.901,
+    "logZstar": -2.704,
+    "logR": 0.291,
+    "logSig": 1.944,
+    "logMgas": 9.588
+   },
+   "log_mass_change_quantiles_05_50_95": [
+    0.034,
+    0.569,
+    1.935
+   ]
+  },
+  "Astrid": {
+   "objects": 5113,
+   "central_fraction": 0.752,
+   "median": {
+    "logSFR": 0.21,
+    "logZgas": -2.377,
+    "logZstar": -2.402,
+    "logR": 0.542,
+    "logSig": 1.913,
+    "logMgas": 9.755
+   },
+   "log_mass_change_quantiles_05_50_95": [
+    0.051,
+    0.348,
+    1.519
+   ]
+  }
+ }
+}
