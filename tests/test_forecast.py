@@ -136,6 +136,7 @@ class EndToEnd(unittest.TestCase):
         self.assertGreater(self.score(0.0, leak=True), 0.4)
 
 
+@unittest.skipIf(np is None, "scientific packages are not installed")
 class SfrShift(unittest.TestCase):
     def test_learned_models_are_not_shifted_by_emission_sfr(self):
         samples = synthetic.toy_samples(3, (1,))
