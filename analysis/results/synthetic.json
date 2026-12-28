@@ -1,7 +1,7 @@
 {
  "stage": "synthetic",
  "protocol": "UNDISTORT-I-0001-pilot-1",
- "git_head": "d17e4acf925819db59a421ac37a4ff7bdc28b54d",
+ "git_head": "da4e23f8692cc80f4122635800270e78e83ad5d2",
  "code_sha256": "7758464e99bd844f131b8e4eec3ac2a80a892f514d3dd6cf78ea8dc0b2db9dab",
  "versions": {
   "python": "3.12.10",
